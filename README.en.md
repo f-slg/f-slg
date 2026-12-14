@@ -1,7 +1,7 @@
 <h1 align="center">Dr. Fabricio Salas Guerrero</h1>
 
-<p align="center"><strong>Physician epidemiologist bridging clinical practice, data and artificial intelligence</strong></p>
-<p align="center">Clinical interoperability · Health data architecture and engineering · AI and digital health · Graduate teaching</p>
+<p align="center"><strong>Physician epidemiologist · Clinical interoperability and health data engineering</strong></p>
+<p align="center">Epidemiological surveillance · AI and digital health · Graduate teaching</p>
 <p align="center"><sub>HL7 FHIR · SNOMED CT · LOINC · ICD-11 · DICOM · IHE · openEHR · GS1 Healthcare</sub></p>
 
 <p align="center"><a href="https://github.com/f-slg">Español</a> · <strong>English</strong></p>
@@ -15,11 +15,17 @@
 
 ---
 
-### Closing the gap between clinical practice, data engineering and AI
+### Epidemiology, interoperability and data for public health
 
-I turn fragmented health systems into **interoperable, reproducible ecosystems** that deliver timely information for epidemiological surveillance, health management and public health decisions. What sets me apart is combining **clinical and epidemiological knowledge** with a technical profile in **data architecture and data science**.
+I am a physician epidemiologist. I design data workflows that connect clinical
+records, epidemiological surveillance and territorial indicators. My open
+projects show how to read FHIR records, choose population denominators and turn
+them into reproducible maps in R.
 
-I chair **[HL7 Ecuador](https://www.hl7ecuador.org/)**, promoting the adoption of interoperability standards and health data governance. An example of how I work: [from FHIR resources to a map of rates, step by step and reproducible](https://f-slg.github.io/fhirviews/articles/tasas-pobecu.html) (in Spanish).
+I chair **[HL7 Ecuador](https://www.hl7ecuador.org/)**, where I work on standards
+adoption and health data governance. The [example from FHIR to territorial
+rates](https://f-slg.github.io/fhirviews/articles/tasas-pobecu.html) documents the
+full workflow in Spanish using synthetic data.
 
 <details>
 <summary><strong>Technical stack</strong></summary>
@@ -43,9 +49,9 @@ I work end to end: from **clinical standards and terminologies** (FSH implementa
 
 | Package | What it does | Status |
 |---|---|---|
-| [**fhirviews**](https://github.com/f-slg/fhirviews/blob/main/README.en.md) | HL7 FHIR R4 client and SQL on FHIR (`ViewDefinition`) engine that turns clinical resources into tables. | **Submitted to CRAN** (v0.5.0) · DuckDB engine is experimental<br> [![R-CMD-check](https://github.com/f-slg/fhirviews/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/f-slg/fhirviews/actions/workflows/R-CMD-check.yaml) [![SQL on FHIR](https://img.shields.io/badge/SQL%20on%20FHIR-133%2F133%20shareable-0F6B82)](https://f-slg.github.io/fhirviews/reference/vista_conformidad.html) |
-| [**geoecu**](https://github.com/f-slg/geoecu/blob/main/README.en.md) | Ecuador's provinces, cantons and parishes as `sf` objects, with official CONALI DPA codes. | **On CRAN** (v0.4.1) · stable<br> [![CRAN](https://www.r-pkg.org/badges/version/geoecu)](https://cran.r-project.org/package=geoecu) [![R-CMD-check](https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml) |
-| [**pobecu**](https://github.com/f-slg/pobecu/blob/main/README.en.md) | INEC population by province, canton and parish, ready to use as the denominator of health rates. | **On CRAN** (v0.3.0) · 1900–2100 scenarios are experimental<br> [![CRAN](https://www.r-pkg.org/badges/version/pobecu)](https://cran.r-project.org/package=pobecu) [![R-CMD-check](https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml) |
+| [**fhirviews**](https://github.com/f-slg/fhirviews/blob/main/README.en.md) | HL7 FHIR R4 client and SQL on FHIR (`ViewDefinition`) engine that turns clinical resources into tables. | [**0.5.1 resubmitted to CRAN**](https://github.com/f-slg/fhirviews/pull/36) · experimental DuckDB engine<br> [![R-CMD-check](https://github.com/f-slg/fhirviews/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/f-slg/fhirviews/actions/workflows/R-CMD-check.yaml) [![SQL on FHIR](https://img.shields.io/badge/SQL%20on%20FHIR-133%2F133%20shareable-0F6B82)](https://f-slg.github.io/fhirviews/reference/vista_conformidad.html) |
+| [**geoecu**](https://github.com/f-slg/geoecu/blob/main/README.en.md) | Ecuador's provinces, cantons and parishes as `sf` objects, with official CONALI DPA codes. | **On CRAN** · [Thematic layers on GitHub](https://github.com/f-slg/geoecu/blob/main/README.en.md#version-scope)<br> [![CRAN](https://www.r-pkg.org/badges/version/geoecu)](https://cran.r-project.org/package=geoecu) [![R-CMD-check](https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml) |
+| [**pobecu**](https://github.com/f-slg/pobecu/blob/main/README.en.md) | INEC national, provincial and canton denominators, plus parish estimates from pobecu. | **On CRAN** · [Denominators and population scenarios](https://github.com/f-slg/pobecu/blob/main/README.en.md#whats-new)<br> [![CRAN](https://www.r-pkg.org/badges/version/pobecu)](https://cran.r-project.org/package=pobecu) [![R-CMD-check](https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml) |
 
 <sub>Each package has a README in Spanish and English. Function names and reference documentation are in Spanish; each English README includes a glossary.</sub>
 
@@ -66,13 +72,13 @@ flowchart LR
 
 [Documentation](https://f-slg.github.io/geoecu/) · [Map gallery](https://f-slg.github.io/geoecu/articles/galeria.html)
 
-**24 provinces, 223 cantons and 1,048 parishes** that nest without gaps or overlaps, in two resolutions, with `area_km2`, joins by DPA code (`geoecu_unir()`), conversion of historical codes (`actualizar_codigo()`) and a verified cache for offline use.
+**24 provinces, 223 cantons and 1,048 parish units** in CONALI's July 2026 division, in two resolutions, with `area_km2`, joins by DPA code (`geoecu_unir()`), conversion of historical codes (`actualizar_codigo()`) and a verified cache for offline use.
 
 <table>
   <tr>
-    <td width="33%"><a href="https://github.com/f-slg/geoecu/blob/main/README.en.md#map-gallery"><img src="https://raw.githubusercontent.com/f-slg/geoecu/main/man/figures/README-provincias.png" width="100%" alt="Map of Ecuador's 24 provinces coloured by natural region, with Galápagos in an inset" /></a></td>
-    <td width="33%"><a href="https://github.com/f-slg/geoecu/blob/main/README.en.md#map-gallery"><img src="https://raw.githubusercontent.com/f-slg/geoecu/main/man/figures/README-cantones.png" width="100%" alt="Map of Ecuador's cantons coloured by number of parishes" /></a></td>
-    <td width="34%"><a href="https://github.com/f-slg/geoecu/blob/main/README.en.md#map-gallery"><img src="https://raw.githubusercontent.com/f-slg/geoecu/main/man/figures/README-parroquias.png" width="100%" alt="Parish map of Ecuador by parish type, with a close-up of Puyango, Loja" /></a></td>
+    <td width="33%"><a href="https://github.com/f-slg/geoecu/blob/main/EXAMPLES.md#1-provinces-by-natural-region"><img src="https://raw.githubusercontent.com/f-slg/geoecu/main/man/figures/README-provincias.png" width="100%" alt="Map of Ecuador's 24 provinces coloured by natural region, with Galápagos in an inset" /></a></td>
+    <td width="33%"><a href="https://github.com/f-slg/geoecu/blob/main/EXAMPLES.md#2-cantons-by-number-of-parishes-log-scale"><img src="https://raw.githubusercontent.com/f-slg/geoecu/main/man/figures/README-cantones.png" width="100%" alt="Map of Ecuador's cantons coloured by number of parishes" /></a></td>
+    <td width="34%"><a href="https://github.com/f-slg/geoecu/blob/main/EXAMPLES.md#3-parishes-nationwide-and-detail-of-puyango-loja"><img src="https://raw.githubusercontent.com/f-slg/geoecu/main/man/figures/README-parroquias.png" width="100%" alt="Parish map of Ecuador by parish type, with a close-up of Puyango, Loja" /></a></td>
   </tr>
   <tr>
     <td align="center"><sub>Provinces · natural regions</sub></td>
@@ -87,13 +93,13 @@ flowchart LR
 
 [Documentation](https://f-slg.github.io/pobecu/) · [Methodology](https://f-slg.github.io/pobecu/articles/metodologia.html) · [Maps with geoecu](https://f-slg.github.io/pobecu/articles/pobecu-geoecu.html)
 
-Official **INEC (Revision 2024)** estimates and projections: national 1950–2050, provincial 1990–2035 and cantonal 2010–2035 by sex, age and urban/rural area, plus pobecu's own **parish-level estimate** for 2010–2035, consistent with the canton total. Compute rates in one line with `pob_tasa()` and harmonise CONALI codes with 2022 Census units. **More than six million cells** were audited against the INEC spreadsheets with zero differences ([validation](https://github.com/f-slg/pobecu/tree/main/validacion)).
+Official **INEC (Revision 2024)** estimates and projections: national 1950–2050, provincial 1990–2035 and canton 2010–2035, with age and sex breakdowns and urban/rural residence for 2010–2035. pobecu's **parish estimates** cover 2010–2035 and reconcile to canton totals. The audit reports **2,696,094 single-year age cells** and **560,574 five-year group cells** matching the source spreadsheets. [Source audit](https://github.com/f-slg/pobecu/tree/main/validacion)
 
 <a href="https://github.com/f-slg/pobecu/blob/main/README.en.md">
   <img src="https://raw.githubusercontent.com/f-slg/pobecu/main/man/figures/README-principal.png" width="100%" alt="Three panels: population of Ecuador 1950-2050, population pyramids for 2025 and 2050, and population density of the 221 cantons in 2025">
 </a>
 
-<sub>Source: INEC, Revision 2024. Parish figures are pobecu estimates, not official figures.</sub>
+<sub>Panel data: INEC, 2024 Revision. Map boundaries are grouped to 2022 Census units.</sub>
 
 ## How they fit together
 
@@ -108,28 +114,30 @@ flowchart LR
     I --> G["geoecu<br/>DPA maps"]
 ```
 
-From a case register to a map of rates. The **[complete, reproducible example](https://f-slg.github.io/fhirviews/articles/tasas-pobecu.html)** (in Spanish) starts from synthetic FHIR resources and ends with the map; here is the short version:
+This example uses **synthetic** Esmeraldas cases and 2025 INEC denominators.
+It first harmonises Borbón (`0809`) to Eloy Alfaro (`0802`), sums counts by
+census unit, and then calculates rates per 100,000 residents.
+[Full workflow from FHIR resources](https://f-slg.github.io/fhirviews/articles/tasas-pobecu.html)
 
 ```r
-# install.packages(c("pobecu", "geoecu", "sf", "ggplot2"))   # from CRAN
-library(pobecu)   # INEC denominators
-library(ggplot2)
+# install.packages(c("pobecu", "geoecu", "sf", "ggplot2"))
+casos <- data.frame(dpa_canton = c("0809", "0802", "0801", "0805"),
+                    anio = 2025, casos = c(8, 17, 120, 33))
+casos$dpa_canton <- pobecu::homologar_canton(casos$dpa_canton)
+casos <- aggregate(casos ~ dpa_canton + anio, casos, sum)
+tasas <- pobecu::pob_tasa(casos, "casos", por = 100000)
 
-casos <- data.frame(dpa_canton = c("1101", "1102", "1110"), anio = 2025,
-                    casos = c(120, 8, 15))          # made-up data
-tasas <- pob_tasa(casos, "casos", por = 1e5)        # cases per 100,000
-
-mapa <- pob_mapa("canton", anio = 2025, provincia = "Loja")   # geoecu layer
-mapa <- merge(mapa, tasas[c("dpa_canton", "tasa")], by = "dpa_canton", all.x = TRUE)
-
-ggplot(mapa) + geom_sf(aes(fill = tasa)) + theme_void()
+capa <- pobecu::pob_mapa("canton", anio = 2025, provincia = "Esmeraldas",
+                         resolucion = "alta", crs = 32617)
+mapa <- merge(capa, tasas[c("dpa_canton", "tasa")],
+              by = "dpa_canton", all.x = TRUE)
+ggplot2::ggplot(mapa) + ggplot2::geom_sf(ggplot2::aes(fill = tasa))
 ```
 
-<a href="https://github.com/f-slg/geoecu/blob/main/README.en.md#6-population-density-by-province-canton-and-parish">
-  <img src="https://raw.githubusercontent.com/f-slg/geoecu/main/man/figures/README-densidad.png" width="100%" alt="Three maps of Ecuador showing population density per km² by province, canton and parish on a common log scale">
-</a>
+![Synthetic rates per 100,000 residents in Esmeraldas province. Esmeraldas 51.7, Eloy Alfaro 48.0 and San Lorenzo 59.4. Cantons without case counts are grey.](assets/mapa-tasas-esmeraldas-en.png)
 
-<sub>Population density 2026: INEC population (via pobecu) / `area_km2` from geoecu.</sub>
+Grey cantons have no rate because the example supplies no case count for them.
+Map labels round the rates to one decimal. [Figure script](assets/generar_mapa_tasas.R)
 
 ## Learning and prototypes
 

@@ -1,7 +1,7 @@
 <h1 align="center">Dr. Fabricio Salas Guerrero</h1>
 
-<p align="center"><strong>Médico epidemiólogo que une clínica, datos e inteligencia artificial</strong></p>
-<p align="center">Interoperabilidad clínica · Arquitectura e ingeniería de datos en salud · IA y salud digital · Docencia de posgrado</p>
+<p align="center"><strong>Médico epidemiólogo · Interoperabilidad clínica e ingeniería de datos en salud</strong></p>
+<p align="center">Vigilancia epidemiológica · IA y salud digital · Docencia de posgrado</p>
 <p align="center"><sub>HL7 FHIR · SNOMED CT · LOINC · CIE-11 · DICOM · IHE · openEHR · GS1 Healthcare</sub></p>
 
 <p align="center"><strong>Español</strong> · <a href="https://github.com/f-slg/f-slg/blob/main/README.en.md">English</a></p>
@@ -15,11 +15,17 @@
 
 ---
 
-### Cierro la brecha entre la práctica clínica, la ingeniería de datos y la IA
+### Epidemiología, interoperabilidad y datos para la salud pública
 
-Transformo sistemas de salud fragmentados en **ecosistemas interoperables y reproducibles**, capaces de generar información oportuna para la vigilancia epidemiológica, la gestión sanitaria y las decisiones en salud pública. Mi diferencial es combinar el **conocimiento clínico y epidemiológico** con un perfil técnico en **arquitectura y ciencia de datos**.
+Soy médico epidemiólogo. Diseño flujos de datos que conectan registros clínicos,
+vigilancia epidemiológica e indicadores territoriales. Mis proyectos abiertos
+muestran cómo leer registros FHIR, elegir denominadores poblacionales y llevar
+los resultados a mapas reproducibles en R.
 
-Presido **[HL7 Ecuador](https://www.hl7ecuador.org/)**, donde impulso la adopción de estándares de interoperabilidad y gobernanza de datos en salud. Un ejemplo de mi forma de trabajar: [de recursos FHIR a un mapa de tasas, paso a paso y reproducible](https://f-slg.github.io/fhirviews/articles/tasas-pobecu.html).
+Presido **[HL7 Ecuador](https://www.hl7ecuador.org/)**, donde trabajo en adopción
+de estándares y gobernanza de datos en salud. El [ejemplo de FHIR a tasas
+territoriales](https://f-slg.github.io/fhirviews/articles/tasas-pobecu.html)
+documenta el flujo completo con datos sintéticos.
 
 <details>
 <summary><strong>Stack técnico</strong></summary>
@@ -43,9 +49,9 @@ Trabajo de punta a punta: desde **estándares clínicos y terminologías** (guí
 
 | Paquete | Para qué sirve | Estado |
 |---|---|---|
-| [**fhirviews**](https://github.com/f-slg/fhirviews) | Cliente HL7 FHIR R4 y motor SQL on FHIR (`ViewDefinition`) que convierte recursos clínicos en tablas. | **Enviado a CRAN** (v0.5.0) · motor DuckDB experimental<br> [![R-CMD-check](https://github.com/f-slg/fhirviews/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/f-slg/fhirviews/actions/workflows/R-CMD-check.yaml) [![SQL on FHIR](https://img.shields.io/badge/SQL%20on%20FHIR-133%2F133%20shareable-0F6B82)](https://f-slg.github.io/fhirviews/reference/vista_conformidad.html) |
-| [**geoecu**](https://github.com/f-slg/geoecu) | Provincias, cantones y parroquias del Ecuador como objetos `sf`, con códigos DPA del CONALI. | **En CRAN** (v0.4.1) · estable<br> [![CRAN](https://www.r-pkg.org/badges/version/geoecu)](https://cran.r-project.org/package=geoecu) [![R-CMD-check](https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml) |
-| [**pobecu**](https://github.com/f-slg/pobecu) | Población del INEC por provincia, cantón y parroquia, lista para usar como denominador de tasas. | **En CRAN** (v0.3.0) · escenarios 1900–2100 experimentales<br> [![CRAN](https://www.r-pkg.org/badges/version/pobecu)](https://cran.r-project.org/package=pobecu) [![R-CMD-check](https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml) |
+| [**fhirviews**](https://github.com/f-slg/fhirviews) | Cliente HL7 FHIR R4 y motor SQL on FHIR (`ViewDefinition`) que convierte recursos clínicos en tablas. | [**0.5.1 reenviada a CRAN**](https://github.com/f-slg/fhirviews/pull/36) · motor DuckDB experimental<br> [![R-CMD-check](https://github.com/f-slg/fhirviews/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/f-slg/fhirviews/actions/workflows/R-CMD-check.yaml) [![SQL on FHIR](https://img.shields.io/badge/SQL%20on%20FHIR-133%2F133%20shareable-0F6B82)](https://f-slg.github.io/fhirviews/reference/vista_conformidad.html) |
+| [**geoecu**](https://github.com/f-slg/geoecu) | Provincias, cantones y parroquias del Ecuador como objetos `sf`, con códigos DPA del CONALI. | **En CRAN** · [Capas temáticas en GitHub](https://github.com/f-slg/geoecu#alcance-de-las-versiones)<br> [![CRAN](https://www.r-pkg.org/badges/version/geoecu)](https://cran.r-project.org/package=geoecu) [![R-CMD-check](https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml) |
+| [**pobecu**](https://github.com/f-slg/pobecu) | Denominadores nacionales, provinciales y cantonales del INEC y estimaciones parroquiales de pobecu. | **En CRAN** · [Denominadores y escenarios demográficos](https://github.com/f-slg/pobecu#novedades)<br> [![CRAN](https://www.r-pkg.org/badges/version/pobecu)](https://cran.r-project.org/package=pobecu) [![R-CMD-check](https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml) |
 
 <sub>Cada paquete tiene su README en español y en inglés. Las funciones y la documentación de referencia están en español.</sub>
 
@@ -66,13 +72,13 @@ flowchart LR
 
 [Documentación](https://f-slg.github.io/geoecu/) · [Galería cartográfica](https://f-slg.github.io/geoecu/articles/galeria.html)
 
-**24 provincias, 223 cantones y 1.048 parroquias** que encajan sin huecos ni traslapes, en dos resoluciones, con superficie `area_km2`, unión por código DPA (`geoecu_unir()`), conversión de códigos históricos (`actualizar_codigo()`) y caché verificada para trabajar sin conexión.
+**24 provincias, 223 cantones y 1.048 unidades parroquiales** de la DPA de CONALI de julio de 2026, en dos resoluciones, con superficie `area_km2`, unión por código DPA (`geoecu_unir()`), conversión de códigos históricos (`actualizar_codigo()`) y caché verificada para trabajar sin conexión.
 
 <table>
   <tr>
-    <td width="33%"><a href="https://github.com/f-slg/geoecu#1-provincias-regiones-naturales-y-límites"><img src="https://raw.githubusercontent.com/f-slg/geoecu/main/man/figures/README-provincias.png" width="100%" alt="Mapa de las 24 provincias del Ecuador coloreadas por región natural, con Galápagos en recuadro" /></a></td>
-    <td width="33%"><a href="https://github.com/f-slg/geoecu#2-cantones-parroquias-por-cantón"><img src="https://raw.githubusercontent.com/f-slg/geoecu/main/man/figures/README-cantones.png" width="100%" alt="Mapa de los cantones del Ecuador coloreados por número de parroquias" /></a></td>
-    <td width="34%"><a href="https://github.com/f-slg/geoecu#3-parroquias-mapa-nacional-y-detalle-de-puyango"><img src="https://raw.githubusercontent.com/f-slg/geoecu/main/man/figures/README-parroquias.png" width="100%" alt="Mapa parroquial del Ecuador según tipo de parroquia, con detalle de Puyango, Loja" /></a></td>
+    <td width="33%"><a href="https://github.com/f-slg/geoecu/blob/main/EJEMPLOS.md#1-provincias-regiones-naturales-y-límites"><img src="https://raw.githubusercontent.com/f-slg/geoecu/main/man/figures/README-provincias.png" width="100%" alt="Mapa de las 24 provincias del Ecuador coloreadas por región natural, con Galápagos en recuadro" /></a></td>
+    <td width="33%"><a href="https://github.com/f-slg/geoecu/blob/main/EJEMPLOS.md#2-cantones-parroquias-por-cantón"><img src="https://raw.githubusercontent.com/f-slg/geoecu/main/man/figures/README-cantones.png" width="100%" alt="Mapa de los cantones del Ecuador coloreados por número de parroquias" /></a></td>
+    <td width="34%"><a href="https://github.com/f-slg/geoecu/blob/main/EJEMPLOS.md#3-parroquias-mapa-nacional-y-detalle-de-puyango"><img src="https://raw.githubusercontent.com/f-slg/geoecu/main/man/figures/README-parroquias.png" width="100%" alt="Mapa parroquial del Ecuador según tipo de parroquia, con detalle de Puyango, Loja" /></a></td>
   </tr>
   <tr>
     <td align="center"><sub>Provincias · regiones naturales</sub></td>
@@ -87,13 +93,13 @@ flowchart LR
 
 [Documentación](https://f-slg.github.io/pobecu/) · [Metodología](https://f-slg.github.io/pobecu/articles/metodologia.html) · [Mapas con geoecu](https://f-slg.github.io/pobecu/articles/pobecu-geoecu.html)
 
-Estimaciones y proyecciones oficiales del **INEC (Revisión 2024)**: nacional 1950–2050, provincial 1990–2035 y cantonal 2010–2035 por sexo, edad y área urbana/rural, más una **estimación parroquial propia** 2010–2035 coherente con el total cantonal. Calcula tasas en una línea con `pob_tasa()` y homologa códigos CONALI con los del Censo 2022. Se auditaron **más de seis millones de celdas** contra los Excel del INEC, sin diferencias ([validación](https://github.com/f-slg/pobecu/tree/main/validacion)).
+Estimaciones y proyecciones oficiales del **INEC (Revisión 2024)**: nacional 1950–2050, provincial 1990–2035 y cantonal 2010–2035, con desglose por edad y sexo y área de residencia para 2010–2035. Las **estimaciones parroquiales de pobecu** cubren 2010–2035 y se reconcilian con el total cantonal. La auditoría registra **2.696.094 celdas por edad simple** y **560.574 por grupos quinquenales** sin diferencias frente a los tabulados fuente. [Auditoría](https://github.com/f-slg/pobecu/tree/main/validacion)
 
 <a href="https://github.com/f-slg/pobecu">
   <img src="https://raw.githubusercontent.com/f-slg/pobecu/main/man/figures/README-principal.png" width="100%" alt="Tres paneles: población del Ecuador 1950-2050, pirámides de 2025 y 2050, y densidad de población de los 221 cantones en 2025">
 </a>
 
-<sub>Fuente: INEC, Revisión 2024. Las cifras parroquiales son estimaciones de pobecu, no cifras oficiales.</sub>
+<sub>Fuente de los paneles: INEC, Revisión 2024. Los límites del mapa se agrupan a las unidades del Censo 2022.</sub>
 
 ## Cómo se relacionan
 
@@ -108,28 +114,31 @@ flowchart LR
     I --> G["geoecu<br/>Mapas DPA"]
 ```
 
-Del registro de casos a un mapa de tasas. El **[ejemplo completo y reproducible](https://f-slg.github.io/fhirviews/articles/tasas-pobecu.html)** parte de recursos FHIR sintéticos y llega al mapa; aquí, la versión corta:
+Este ejemplo usa casos **ficticios** para Esmeraldas y denominadores del INEC
+de 2025. Homologa primero Borbón (`0809`) a Eloy Alfaro (`0802`), suma los
+casos por unidad censal y luego calcula la tasa por 100.000 habitantes.
+[Flujo completo desde recursos FHIR](https://f-slg.github.io/fhirviews/articles/tasas-pobecu.html)
 
 ```r
-# install.packages(c("pobecu", "geoecu", "sf", "ggplot2"))   # desde CRAN
-library(pobecu)   # denominadores del INEC
-library(ggplot2)
+# install.packages(c("pobecu", "geoecu", "sf", "ggplot2"))
+casos <- data.frame(dpa_canton = c("0809", "0802", "0801", "0805"),
+                    anio = 2025, casos = c(8, 17, 120, 33))
+casos$dpa_canton <- pobecu::homologar_canton(casos$dpa_canton)
+casos <- aggregate(casos ~ dpa_canton + anio, casos, sum)
+tasas <- pobecu::pob_tasa(casos, "casos", por = 100000)
 
-casos <- data.frame(dpa_canton = c("1101", "1102", "1110"), anio = 2025,
-                    casos = c(120, 8, 15))          # datos ficticios
-tasas <- pob_tasa(casos, "casos", por = 1e5)        # casos por 100 000 hab.
-
-mapa <- pob_mapa("canton", anio = 2025, provincia = "Loja")   # capa de geoecu
-mapa <- merge(mapa, tasas[c("dpa_canton", "tasa")], by = "dpa_canton", all.x = TRUE)
-
-ggplot(mapa) + geom_sf(aes(fill = tasa)) + theme_void()
+capa <- pobecu::pob_mapa("canton", anio = 2025, provincia = "Esmeraldas",
+                         resolucion = "alta", crs = 32617)
+mapa <- merge(capa, tasas[c("dpa_canton", "tasa")],
+              by = "dpa_canton", all.x = TRUE)
+ggplot2::ggplot(mapa) + ggplot2::geom_sf(ggplot2::aes(fill = tasa))
 ```
 
-<a href="https://github.com/f-slg/geoecu#6-densidad-poblacional-provincias-cantones-y-parroquias">
-  <img src="https://raw.githubusercontent.com/f-slg/geoecu/main/man/figures/README-densidad.png" width="100%" alt="Tres mapas del Ecuador con la densidad poblacional en habitantes por km² por provincia, cantón y parroquia, con escala logarítmica común">
-</a>
+![Tasas sintéticas por 100.000 habitantes en Esmeraldas. Esmeraldas 51,7, Eloy Alfaro 48,0 y San Lorenzo 59,4. Los cantones sin numerador se distinguen en gris.](assets/mapa-tasas-esmeraldas.png)
 
-<sub>Densidad poblacional 2026: población del INEC (vía pobecu) / `area_km2` de geoecu.</sub>
+Los cantones en gris quedan sin tasa porque el ejemplo no proporciona sus
+numeradores. Las etiquetas del mapa redondean la tasa a un decimal.
+[Código para reproducir la figura](assets/generar_mapa_tasas.R)
 
 ## Aprendizaje y prototipos
 
