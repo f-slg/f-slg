@@ -21,17 +21,28 @@ population data and maps.
 <table>
   <tr>
     <td align="center"><a href="https://github.com/f-slg/fhirviews/blob/main/README.en.md"><img src="https://raw.githubusercontent.com/f-slg/fhirviews/a1657f80b23bf7784671fbde348db68310c5aeb0/man/figures/logo.png" height="66" alt="" /><br><strong>fhirviews</strong></a></td>
-    <td>Read HL7 FHIR R4 resources as tables using SQL on FHIR. Build seven R4 resource types from R or SQL with explicit mappings.<br><a href="https://f-slg.github.io/fhirviews/">Documentation</a> · <a href="https://github.com/f-slg/fhirviews/blob/main/README.en.md#from-sql-to-fhir">SQL to FHIR</a></td>
+    <td>Read HL7 FHIR R4 resources as tables using SQL on FHIR. Build seven R4 resource types from R or SQL with explicit mappings.<br><a href="https://f-slg.github.io/fhirviews/">Documentation</a> · <a href="https://github.com/f-slg/fhirviews/blob/main/README.en.md#from-sql-to-fhir">SQL to FHIR</a> · <a href="https://doi.org/10.5281/zenodo.24238725">DOI</a><br>
+      <a href="https://github.com/f-slg/fhirviews/pull/36"><img src="https://img.shields.io/badge/CRAN-0.5.1%20resubmitted-976A18" alt="CRAN · 0.5.1 resubmitted" height="20" /></a>
+      <a href="https://github.com/f-slg/fhirviews/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/f-slg/fhirviews/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="fhirviews · R-CMD-check" height="20" /></a>
+      <a href="https://github.com/f-slg/fhirviews/blob/main/README.en.md#conformance-and-tests"><img src="https://img.shields.io/badge/SQL%20on%20FHIR-144%2F144-2a78d6.svg" alt="SQL on FHIR · 144/144" height="20" /></a></td>
   </tr>
   <tr>
     <td align="center"><a href="https://github.com/f-slg/pobecu/blob/main/README.en.md"><img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/logo.png" height="66" alt="" /><br><strong>pobecu</strong></a></td>
-    <td>Choose the population at risk by year, age, sex and place of residence. Calculate rates, apply age adjustment with the GitHub example and compare demographic scenarios.<br><a href="https://f-slg.github.io/pobecu/">Documentation</a> · <a href="https://cran.r-project.org/package=pobecu">CRAN</a></td>
+    <td>Choose the population at risk by year, age, sex and place of residence. Calculate rates, apply age adjustment with the GitHub example and compare demographic scenarios.<br><a href="https://f-slg.github.io/pobecu/">Documentation</a> · <a href="https://doi.org/10.32614/CRAN.package.pobecu">DOI</a><br>
+      <a href="https://cran.r-project.org/package=pobecu"><img src="https://www.r-pkg.org/badges/version/pobecu" alt="CRAN · pobecu" height="20" /></a>
+      <a href="https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="pobecu · R-CMD-check" height="20" /></a>
+      <a href="https://github.com/f-slg/pobecu/releases/tag/v0.5.0-rc1"><img src="https://img.shields.io/badge/GitHub-0.5.0--rc1-165D78.svg" alt="pobecu · GitHub 0.5.0-rc1" height="20" /></a></td>
   </tr>
   <tr>
     <td align="center"><a href="https://github.com/f-slg/geoecu/blob/main/README.en.md"><img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/logo.png" height="66" alt="" /><br><strong>geoecu</strong></a></td>
-    <td>Map Ecuador’s provinces, cantons and parishes in R. Explore watersheds, rainfall and flood susceptibility in the GitHub version.<br><a href="https://f-slg.github.io/geoecu/articles/galeria.html">Map gallery</a> · <a href="https://cran.r-project.org/package=geoecu">CRAN</a></td>
+    <td>Map Ecuador’s provinces, cantons and parishes in R. Explore watersheds, rainfall and flood susceptibility in the GitHub version.<br><a href="https://f-slg.github.io/geoecu/articles/galeria.html">Map gallery</a> · <a href="https://doi.org/10.32614/CRAN.package.geoecu">DOI</a><br>
+      <a href="https://cran.r-project.org/package=geoecu"><img src="https://www.r-pkg.org/badges/version/geoecu" alt="CRAN · geoecu" height="20" /></a>
+      <a href="https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="geoecu · R-CMD-check" height="20" /></a>
+      <a href="https://github.com/f-slg/geoecu/releases/tag/v0.5.0-rc1"><img src="https://img.shields.io/badge/GitHub-0.5.0--rc1-165D78.svg" alt="geoecu · GitHub 0.5.0-rc1" height="20" /></a></td>
   </tr>
 </table>
+
+The **0.5.0-rc1** badges link to test builds of pobecu and geoecu. R reports `0.4.99.1` for both. Their CRAN badges link to the stable releases.
 
 <a id="how-they-fit-together"></a>
 
@@ -160,6 +171,120 @@ from that event.
 ![Fixed health facilities and kilometres of national roads in highly susceptible areas by province. Guayas has 15 facilities and 201.16 km of roads. Figure labels in Spanish.](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-exposicion.png)
 
 [Sources, coverage and limitations](https://github.com/f-slg/geoecu/blob/main/README.en.md#national-flood-exposure-workflow)
+
+</details>
+
+### More maps and population charts
+
+Explore individual collections below. Figure labels are in Spanish. [Map examples](https://github.com/f-slg/geoecu/blob/main/EXAMPLES.md) · [Population methods](https://github.com/f-slg/pobecu/blob/main/GUIDE.en.md)
+
+<details>
+<summary><strong>geoecu · Provinces, cantons and parishes</strong></summary>
+
+<img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-provincias.png" width="100%" alt="The 24 provinces by natural region, with a Galápagos inset" />
+
+<img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-cantones.png" width="100%" alt="Parish counts per canton with provincial boundaries" />
+
+<img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-parroquias.png" width="100%" alt="Parish types and a close-up of Puyango in Loja" />
+
+</details>
+
+<details>
+<summary><strong>geoecu · National maps, Loja and population density</strong></summary>
+
+<img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-nacional.png" width="100%" alt="Ecuadorian cantons with Galápagos repositioned for display" />
+
+<img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-loja.png" width="100%" alt="Loja’s 16 cantons and their parishes" />
+
+<img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-densidad.png" width="100%" alt="Residents per square kilometre at three administrative levels" />
+
+</details>
+
+<details>
+<summary><strong>geoecu · Settlements, streets and land cover</strong></summary>
+
+<img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-referencias.png" width="100%" alt="Mainland settlements and canton detail" />
+
+<img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-osm-loja.png" width="100%" alt="OpenStreetMap waterways, buildings, points of interest and roads in Loja" />
+
+<img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-cobertura-suelo.png" width="100%" alt="Land cover in the H0371 watershed from WorldCover and historical MAE classifications" />
+
+</details>
+
+<details>
+<summary><strong>geoecu · Climate, rainfall and streamflow at H0371</strong></summary>
+
+<img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-clima.png" width="100%" alt="Monthly temperature and humidity and daily CHIRPS rainfall estimates" />
+
+<img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-h0371-eventos.png" width="100%" alt="Daily peaks in available hourly river levels and estimated rainfall for two events in 2026" />
+
+<img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-h0371-simulacion.png" width="100%" alt="Observed streamflow and two simulations for 2016 with different rainfall inputs" />
+
+</details>
+
+<details>
+<summary><strong>geoecu · Flood susceptibility and access to health facilities</strong></summary>
+
+<img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-susceptibilidad.png" width="100%" alt="Share of each province in MAG’s high flood susceptibility class" />
+
+<img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-h0371-exposicion.png" width="100%" alt="Health facilities and road E491 in the H0371 watershed, with a close-up of Montalvo" />
+
+</details>
+
+<details>
+<summary><strong>pobecu · National population and provincial comparisons</strong></summary>
+
+<img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/README-principal.png" width="100%" alt="Ecuador from 1950 to 2050, age pyramids in 2025 and 2050 and density in 221 census cantons" />
+
+<img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/README-serie-1.png" width="100%" alt="INEC national estimates through 2022 and projections from 2023" />
+
+<img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/README-provincias-1.png" width="100%" alt="The ten most populous provinces in 2025" />
+
+</details>
+
+<details>
+<summary><strong>pobecu · Population pyramids, ageing and urban or rural residence</strong></summary>
+
+<img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/README-piramides.png" width="100%" alt="Age and sex distribution over time as a share of the population" />
+
+<img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/README-piramide-1.png" width="100%" alt="Population by age and sex in 2025 and 2050" />
+
+<img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/README-estructura.png" width="100%" alt="Ageing in Ecuador and urban and rural population structure in Chimborazo" />
+
+<img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/README-areas-1.png" width="100%" alt="Urban and rural shares in three provinces in 2025" />
+
+</details>
+
+<details>
+<summary><strong>pobecu · Canton density and parish estimates</strong></summary>
+
+<img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/README-mapa-1.png" width="100%" alt="Population density in Loja’s cantons in 2025 using census boundaries" />
+
+<img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/README-parroquias.png" width="100%" alt="Estimated parish growth from 2025 to 2035 and parish population shares in Salinas" />
+
+<img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/README-parroquias-1.png" width="100%" alt="Parish estimates for Puyango from pobecu" />
+
+</details>
+
+<details>
+<summary><strong>pobecu · Historical reconstruction and scenarios to 2100</strong></summary>
+
+<img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/README-modelo-nacional-1.png" width="100%" alt="National series and simulation bands from the pobecu model" />
+
+<img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/README-modelo-territorios-1.png" width="100%" alt="Reconstruction and scenarios for Ecuador and its territories" />
+
+<img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/README-modelo-sensibilidad-1.png" width="100%" alt="Sensitivity of national totals to four model assumptions" />
+
+</details>
+
+<details>
+<summary><strong>pobecu · Fertility and children under five</strong></summary>
+
+<img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/README-escenarios-bayestfr.png" width="100%" alt="Fertility trajectories from bayesTFR and pobecu compared with INEC and United Nations series" />
+
+<img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/README-escenarios-nacional-1.png" width="100%" alt="National INEC projection compared with fertility-adjusted scenarios" />
+
+<img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/README-escenarios-provincias-1.png" width="100%" alt="Provincial differences in the number of children under five in 2030 between the central scenario and official projection" />
 
 </details>
 
