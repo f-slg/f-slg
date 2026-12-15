@@ -1,173 +1,223 @@
 <h1 align="center">Dr. Fabricio Salas Guerrero</h1>
 
-<p align="center"><strong>Physician epidemiologist · Clinical interoperability and health data engineering</strong></p>
-<p align="center">Epidemiological surveillance · AI and digital health · Graduate teaching</p>
-<p align="center"><sub>HL7 FHIR · SNOMED CT · LOINC · ICD-11 · DICOM · IHE · openEHR · GS1 Healthcare</sub></p>
-
-<p align="center"><a href="https://github.com/f-slg">Español</a> · <strong>English</strong></p>
+<p align="center"><strong>Physician epidemiologist · Clinical interoperability · Health data science</strong><br>Ecuador</p>
 
 <p align="center">
+  <a href="https://github.com/f-slg">Español</a> · <strong>English</strong> &nbsp; | &nbsp;
   <a href="https://www.hl7ecuador.org/">HL7 Ecuador</a> ·
   <a href="https://www.linkedin.com/in/fslg/">LinkedIn</a> ·
-  <a href="https://aipocrates.blog/">AIpócrates</a> ·
-  <a href="https://github.com/f-slg?tab=repositories">Repositories</a>
+  <a href="https://aipocrates.blog/">AIpócrates</a>
 </p>
 
----
+I work in epidemiological surveillance at **Ecuador’s Ministry of Public Health**,
+serve as President of **HL7 Ecuador** and teach graduate courses. I develop
+open-source R tools to answer public health questions using clinical records,
+population data and maps.
 
-### Epidemiology, interoperability and data for public health
-
-I am a physician epidemiologist. I design data workflows that connect clinical
-records, epidemiological surveillance and territorial indicators. My open
-projects show how to read FHIR records, choose population denominators and turn
-them into reproducible maps in R.
-
-I chair **[HL7 Ecuador](https://www.hl7ecuador.org/)**, where I work on standards
-adoption and health data governance. The [example from FHIR to territorial
-rates](https://f-slg.github.io/fhirviews/articles/tasas-pobecu.html) documents the
-full workflow in Spanish using synthetic data.
-
-<details>
-<summary><strong>Technical stack</strong></summary>
-
-<br>
-
-I work end to end: from **clinical standards and terminologies** (FSH implementation guides, SQL on FHIR) to **data architecture and engineering** (HAPI FHIR, Kafka, PostgreSQL with a *medallion* architecture, DuckDB, Python ETL, Docker) and **analytics** (R, Shiny, Quarto, `sf`, forecasting and anomaly detection for surveillance). I mostly develop in R, Python, SQL and TypeScript.
-
-</details>
-
-<p align="center">
-  <a href="#r-packages">Packages</a> ·
-  <a href="#how-they-fit-together">Architecture</a> ·
-  <a href="#learning-and-prototypes">Learning</a> ·
-  <a href="#institutional-and-collaborative-work">Other work</a> ·
-  <a href="#research-and-background">Research</a> ·
-  <a href="#collaboration">Contact</a>
-</p>
+[Packages](#r-packages) · [Esmeraldas example](#from-fhir-to-a-map-of-esmeraldas) · [Gallery](#gallery) · [Research and teaching](#research-and-teaching) · [Background](#background) · [Collaboration](#collaboration)
 
 ## R packages
 
-| Package | What it does | Status |
-|---|---|---|
-| [**fhirviews**](https://github.com/f-slg/fhirviews/blob/main/README.en.md) | HL7 FHIR R4 client and SQL on FHIR (`ViewDefinition`) engine that turns clinical resources into tables. | [**0.5.1 resubmitted to CRAN**](https://github.com/f-slg/fhirviews/pull/36) · experimental DuckDB engine<br> [![R-CMD-check](https://github.com/f-slg/fhirviews/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/f-slg/fhirviews/actions/workflows/R-CMD-check.yaml) [![SQL on FHIR](https://img.shields.io/badge/SQL%20on%20FHIR-133%2F133%20shareable-0F6B82)](https://f-slg.github.io/fhirviews/reference/vista_conformidad.html) |
-| [**geoecu**](https://github.com/f-slg/geoecu/blob/main/README.en.md) | Ecuador's provinces, cantons and parishes as `sf` objects, with official CONALI DPA codes. | **On CRAN** · [Thematic layers on GitHub](https://github.com/f-slg/geoecu/blob/main/README.en.md#version-scope)<br> [![CRAN](https://www.r-pkg.org/badges/version/geoecu)](https://cran.r-project.org/package=geoecu) [![R-CMD-check](https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml) |
-| [**pobecu**](https://github.com/f-slg/pobecu/blob/main/README.en.md) | INEC national, provincial and canton denominators, plus parish estimates from pobecu. | **On CRAN** · [Denominators and population scenarios](https://github.com/f-slg/pobecu/blob/main/README.en.md#whats-new)<br> [![CRAN](https://www.r-pkg.org/badges/version/pobecu)](https://cran.r-project.org/package=pobecu) [![R-CMD-check](https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml) |
-
-<sub>Each package has a README in Spanish and English. Function names and reference documentation are in Spanish; each English README includes a glossary.</sub>
-
-### fhirviews — HL7 FHIR → analysis-ready tables
-
-[Documentation](https://f-slg.github.io/fhirviews/) · [Architecture](https://f-slg.github.io/fhirviews/articles/arquitectura.html) · [Conformance](https://f-slg.github.io/fhirviews/reference/vista_conformidad.html)
-
-Query **FHIR R4** servers from R and RStudio (paged search, CRUD, transactions, `$everything`, `$export`, SMART on FHIR) and turn resources into `data.frame`s with **ViewDefinition** and **FHIRPath**. An experimental **DuckDB** engine processes millions of resources from NDJSON or Parquet. It passes all 133 *shareable* tests of the official SQL on FHIR suite (an implementation test result, not an external certification).
-
-```mermaid
-flowchart LR
-    F["FHIR R4 resources"] --> E["fhirviews<br/>SQL on FHIR engine"]
-    V["ViewDefinition<br/>FHIRPath"] --> E
-    E --> T["data.frame"] --> D["DuckDB · ggplot2 · Shiny"]
-```
-
-### geoecu — official boundaries as sf objects
-
-[Documentation](https://f-slg.github.io/geoecu/) · [Map gallery](https://f-slg.github.io/geoecu/articles/galeria.html)
-
-**24 provinces, 223 cantons and 1,048 parish units** in CONALI's July 2026 division, in two resolutions, with `area_km2`, joins by DPA code (`geoecu_unir()`), conversion of historical codes (`actualizar_codigo()`) and a verified cache for offline use.
-
 <table>
   <tr>
-    <td width="33%"><a href="https://github.com/f-slg/geoecu/blob/main/EXAMPLES.md#1-provinces-by-natural-region"><img src="https://raw.githubusercontent.com/f-slg/geoecu/main/man/figures/README-provincias.png" width="100%" alt="Map of Ecuador's 24 provinces coloured by natural region, with Galápagos in an inset" /></a></td>
-    <td width="33%"><a href="https://github.com/f-slg/geoecu/blob/main/EXAMPLES.md#2-cantons-by-number-of-parishes-log-scale"><img src="https://raw.githubusercontent.com/f-slg/geoecu/main/man/figures/README-cantones.png" width="100%" alt="Map of Ecuador's cantons coloured by number of parishes" /></a></td>
-    <td width="34%"><a href="https://github.com/f-slg/geoecu/blob/main/EXAMPLES.md#3-parishes-nationwide-and-detail-of-puyango-loja"><img src="https://raw.githubusercontent.com/f-slg/geoecu/main/man/figures/README-parroquias.png" width="100%" alt="Parish map of Ecuador by parish type, with a close-up of Puyango, Loja" /></a></td>
+    <td align="center"><a href="https://github.com/f-slg/fhirviews/blob/main/README.en.md"><img src="https://raw.githubusercontent.com/f-slg/fhirviews/a1657f80b23bf7784671fbde348db68310c5aeb0/man/figures/logo.png" height="66" alt="" /><br><strong>fhirviews</strong></a></td>
+    <td>Read HL7 FHIR R4 resources as tables using SQL on FHIR. Build seven R4 resource types from R or SQL with explicit mappings.<br><a href="https://f-slg.github.io/fhirviews/">Documentation</a> · <a href="https://github.com/f-slg/fhirviews/blob/main/README.en.md#from-sql-to-fhir">SQL to FHIR</a></td>
   </tr>
   <tr>
-    <td align="center"><sub>Provinces · natural regions</sub></td>
-    <td align="center"><sub>Cantons · parishes per canton</sub></td>
-    <td align="center"><sub>Parishes · detail of Puyango</sub></td>
+    <td align="center"><a href="https://github.com/f-slg/pobecu/blob/main/README.en.md"><img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/logo.png" height="66" alt="" /><br><strong>pobecu</strong></a></td>
+    <td>Choose the population at risk by year, age, sex and place of residence. Calculate rates, apply age adjustment with the GitHub example and compare demographic scenarios.<br><a href="https://f-slg.github.io/pobecu/">Documentation</a> · <a href="https://cran.r-project.org/package=pobecu">CRAN</a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/f-slg/geoecu/blob/main/README.en.md"><img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/logo.png" height="66" alt="" /><br><strong>geoecu</strong></a></td>
+    <td>Map Ecuador’s provinces, cantons and parishes in R. Explore watersheds, rainfall and flood susceptibility in the GitHub version.<br><a href="https://f-slg.github.io/geoecu/articles/galeria.html">Map gallery</a> · <a href="https://cran.r-project.org/package=geoecu">CRAN</a></td>
   </tr>
 </table>
 
-<sub>Source: CONALI, Political-Administrative Division (open data, CC BY). Map labels are in Spanish. Galápagos is relocated for display only.</sub>
+<a id="how-they-fit-together"></a>
 
-### pobecu — denominators for health indicators
+## From FHIR to a map of Esmeraldas
 
-[Documentation](https://f-slg.github.io/pobecu/) · [Methodology](https://f-slg.github.io/pobecu/articles/metodologia.html) · [Maps with geoecu](https://f-slg.github.io/pobecu/articles/pobecu-geoecu.html)
+**Does the canton with the most cases also have the highest rate?** In this
+example, Esmeraldas accounts for 120 of the 178 synthetic cases. San Lorenzo
+has 33 cases and a smaller population, giving it the highest rate among the
+three cantons with reported counts.
 
-Official **INEC (Revision 2024)** estimates and projections: national 1950–2050, provincial 1990–2035 and canton 2010–2035, with age and sex breakdowns and urban/rural residence for 2010–2035. pobecu's **parish estimates** cover 2010–2035 and reconcile to canton totals. The audit reports **2,696,094 single-year age cells** and **560,574 five-year group cells** matching the source spreadsheets. [Source audit](https://github.com/f-slg/pobecu/tree/main/validacion)
+![Synthetic rates per 100,000 in 2025. San Lorenzo 59.37, Esmeraldas 51.67 and Eloy Alfaro 48.04. The other four cantons have no case count.](assets/mapa-tasas-esmeraldas-en.png)
 
-<a href="https://github.com/f-slg/pobecu/blob/main/README.en.md">
-  <img src="https://raw.githubusercontent.com/f-slg/pobecu/main/man/figures/README-principal.png" width="100%" alt="Three panels: population of Ecuador 1950-2050, population pyramids for 2025 and 2050, and population density of the 221 cantons in 2025">
-</a>
+**Why does the national map have 223 cantons while the population data cover
+221?** CONALI’s July 2026 boundaries include two cantons created after the 2022
+census. To match the population estimates from Ecuador’s national statistics
+institute (INEC), I group the case counts and polygons in the same way.
 
-<sub>Panel data: INEC, 2024 Revision. Map boundaries are grouped to 2022 Census units.</sub>
+| CONALI cantons in 2026 | 2022 census unit |
+|---|---|
+| Borbón (`0809`) and Eloy Alfaro (`0802`) | Eloy Alfaro (`0802`) |
+| Sevilla Don Bosco (`1413`) and Morona (`1401`) | Morona (`1401`) |
 
-## How they fit together
+In Esmeraldas province, **8 cases in Borbón + 17 in Eloy Alfaro** yield 25 cases
+among 52,040 people, or **48.04 per 100,000**. Grey areas have no case count.
 
-**Interoperable clinical data + population denominators + administrative geography.** The packages are independent but designed to work together:
+[Synthetic FHIR resources](assets/casos_fhir.R) · [Map code](assets/generar_mapa_tasas.R) · [Another example using simulated dengue cases in four provinces](https://f-slg.github.io/fhirviews/articles/tasas-pobecu.html)
 
-```mermaid
-flowchart LR
-    F["HL7 FHIR R4 sources"] --> V["fhirviews<br/>FHIR → tables"]
-    V --> A["Cases"]
-    P["pobecu<br/>INEC population"] --> I["Rates and indicators"]
-    A --> I
-    I --> G["geoecu<br/>DPA maps"]
-```
+<details>
+<summary><strong>Reproduce the rates and map in R</strong></summary>
 
-This example uses **synthetic** Esmeraldas cases and 2025 INEC denominators.
-It first harmonises Borbón (`0809`) to Eloy Alfaro (`0802`), sums counts by
-census unit, and then calculates rates per 100,000 residents.
-[Full workflow from FHIR resources](https://f-slg.github.io/fhirviews/articles/tasas-pobecu.html)
+If you already have `pobecu`, start with the counts. Keep the codes as strings
+to preserve leading zeros.
 
 ```r
-# install.packages(c("pobecu", "geoecu", "sf", "ggplot2"))
 casos <- data.frame(dpa_canton = c("0809", "0802", "0801", "0805"),
                     anio = 2025, casos = c(8, 17, 120, 33))
 casos$dpa_canton <- pobecu::homologar_canton(casos$dpa_canton)
-casos <- aggregate(casos ~ dpa_canton + anio, casos, sum)
-tasas <- pobecu::pob_tasa(casos, "casos", por = 100000)
-
-capa <- pobecu::pob_mapa("canton", anio = 2025, provincia = "Esmeraldas",
-                         resolucion = "alta", crs = 32617)
-mapa <- merge(capa, tasas[c("dpa_canton", "tasa")],
-              by = "dpa_canton", all.x = TRUE)
-ggplot2::ggplot(mapa) + ggplot2::geom_sf(ggplot2::aes(fill = tasa))
+casos <- aggregate(casos ~ dpa_canton + anio, casos, sum, na.action = na.pass)
+pobecu::pob_tasa(casos, "casos", nivel = "canton", por = 100000)
 ```
 
-![Synthetic rates per 100,000 residents in Esmeraldas province. Esmeraldas 51.7, Eloy Alfaro 48.0 and San Lorenzo 59.4. Cantons without case counts are grey.](assets/mapa-tasas-esmeraldas-en.png)
+The full example uses `fhirviews` to join 178 `Patient` resources with 180
+`Condition` resources. It excludes one refuted event and one from 2024.
+For the remaining 178 events, `pobecu` calculates rates and groups boundaries
+from `geoecu`. The script generates the resources locally without a FHIR server.
 
-Grey cantons have no rate because the example supplies no case count for them.
-Map labels round the rates to one decimal. [Figure script](assets/generar_mapa_tasas.R)
+To run it, [download the repository](https://github.com/f-slg/f-slg/archive/refs/heads/main.zip),
+unzip it and open R in the directory containing `assets/`. Install the dependencies once using R 4.1 or later.
 
-## Learning and prototypes
+```r
+install.packages(c("pobecu", "geoecu", "sf", "ggplot2", "ragg", "remotes"))
+options(timeout = max(600, getOption("timeout")))
+remotes::install_github("f-slg/fhirviews", ref = "a1657f80b23bf7784671fbde348db68310c5aeb0")
+```
 
-| Project | What it is |
-|---|---|
-| [**Aprende FHIR**](https://github.com/f-slg/aprende-fhir) · [site](https://f-slg.github.io/aprende-fhir/) | Step-by-step HL7 FHIR R4 workshop in Spanish, with one card per resource and an Ecuadorian clinical case, for Postman, R or curl. |
-| [**Agenda FHIR**](https://github.com/f-slg/agenda-fhir-r) | Educational prototype of a clinical scheduling app in R/Shiny with FHIR resources and synthetic data, built with Catherine Solarte Godoy and Néstor Fabián López at HL7 Colombia's FHIR Camp. |
-| [**sql-on-fhir.js**](https://github.com/f-slg/sql-on-fhir.js) | My fork of the SQL on FHIR reference implementation, used to contribute the fhirviews conformance report. |
+Run `Rscript assets/generar_mapa_tasas.R --fhir` in your terminal. This writes
+both images to `assets/`. Omit `--fhir` to start from the four counts. The first
+run downloads high-resolution boundaries.
 
-Public examples use synthetic or open data. Prototypes are educational and do not replace institutional validation or clinical certification.
+</details>
 
-## Institutional and collaborative work
+<details>
+<summary><strong>Versions, test results and population sources</strong></summary>
 
-Much of my work lives in private or shared repositories not listed above:
+- **fhirviews.** On the main branch, V8 and the experimental DuckDB engine
+  [each pass 144 of 144 tests](https://github.com/f-slg/fhirviews/blob/main/README.en.md#conformance-and-tests)
+  in the bundled SQL on FHIR suite (133 shareable and 11 experimental).
+  This result applies only to those tests. The [0.5.1 CRAN resubmission](https://github.com/f-slg/fhirviews/pull/36)
+  is tracked separately from GitHub development.
+- **pobecu.** INEC’s national series spans 1950–2050, the provincial series
+  1990–2035 and the canton series 2010–2035. The package estimates parish
+  populations for 2010–2035. Under the baseline scenario they sum to each
+  canton’s total. The [audit of version 0.2.0](https://github.com/f-slg/pobecu/tree/main/validacion)
+  on 28 October 2026 found that 2,696,094 single-year age cells and 560,574
+  five-year age group cells matched the INEC tables. The GitHub version lets
+  you [trace denominators](https://github.com/f-slg/pobecu/blob/main/GUIDE.en.md#exporting-figures-with-their-provenance)
+  and includes a [worked example of age adjustment](https://github.com/f-slg/pobecu/blob/main/inst/scripts/06_tasa_ajustada_edad.R).
+- **geoecu.** CONALI’s maps cover 24 provinces, 223 cantons and 1,048 parish
+  units, plus areas under review. The [mapping guide](https://f-slg.github.io/pobecu/articles/pobecu-geoecu.html)
+  explains how to align boundaries with the population data.
 
-- **HL7 FHIR R4 implementation guides for Ecuador**, written in FSH: base profiles, interoperability and a master patient index with IHE profiles. Draft.
-- **Standards-based epidemiological surveillance platform**: validated ingestion, HAPI FHIR repository, Kafka events (CloudEvents), rules engine and alert workflow. Tested with synthetic data.
-- **Surveillance of healthcare-associated infections and outbreaks**: Python validation engine, *medallion* ETL on PostgreSQL and Shiny dashboards using geoecu.
-- **Health situation room** in R/Shiny on PostgreSQL and Docker, with endemic channels, ARIMA forecasts, anomaly detection and automatic PDF reports.
-- **Open book in preparation**: *Data science with R for public health* (in Spanish), built with Quarto, with cases from Ecuador and Latin America.
-- **Collaborative research** on big data and artificial intelligence in health.
+</details>
 
-## Research and background
+## Gallery
 
-- **HL7 Ecuador:** chair since 2025 (previously co-chair), promoting semantic and syntactic interoperability standards. [HL7 Ecuador chapter](https://www.hl7ecuador.org/) · [Activity](https://www.linkedin.com/company/hl7-ecuador/).
-- **Ministry of Public Health of Ecuador:** epidemiologist and data analyst in national epidemiological surveillance; previously district health director and primary care physician in Loja.
-- **Graduate teaching** in medical informatics, data analytics and health information systems (Universidad UTE, Universidad Continental) and in the IAEN School of Public Health telemedicine course.
-- **Universidad Nacional de Loja:** [Cienf 2026 scientific committee](https://unl.edu.ec/cienf2026/comite-cientifico).
-- Villagrán Pancho LE, **Salas Guerrero RF**, et al. *Metodología en la optimización de bases de datos de los sistemas de información en salud de Ecuador para el monitoreo en tiempo real de eventos críticos para la vigilancia epidemiológica* [Methodology for optimising Ecuador's health information system databases for real-time monitoring of critical events in epidemiological surveillance]. **Práctica Familiar Rural** (2023). [DOI: 10.16921/pfr.v8i3.292](https://doi.org/10.16921/pfr.v8i3.292).
-- Pérez-Tasigchana F, et al. (including **Ronald Salas**). *Effectiveness of COVID-19 vaccines in Ecuador: A test-negative design*. **Vaccine: X** 15 (2023), 100404. [DOI: 10.1016/j.jvacx.2023.100404](https://doi.org/10.1016/j.jvacx.2023.100404) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/38033879/).
+### How is Ecuador’s age structure changing?
+
+The pyramids share a horizontal scale. Each bar represents a percentage of the
+national population in that year. INEC projects a larger share of people aged
+65 and over by 2050.
+
+[![Age and sex structure of Ecuador in 2025 and 2050. The base narrows as older groups account for a larger share. INEC, 2024 revision.](https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/README-piramide-portada-en.png)](https://github.com/f-slg/pobecu/blob/main/README.en.md)
+
+<details>
+<summary><strong>Children under five in 2030 · Fertility scenarios</strong></summary>
+
+For Ecuador, the central scenario estimates 1,064,178 children under five
+compared with 1,273,862 in INEC’s official projection. The national difference
+is **−16.5%**. This scenario is a pobecu estimate based on registered births.
+
+![Central scenario compared with the official projection in six provinces, with a national reference line at −16.5%.](https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/README-menores-2030-en.png)
+
+[Compare all 24 provinces and review the method](https://github.com/f-slg/pobecu/blob/main/README.en.md#fertility-adjusted-scenarios)
+
+</details>
+
+### How much of a watershed lies in each canton?
+
+The preliminary watershed for station H0371 spans five cantons. For 5 December
+2026, preliminary CHIRPS v3 data give a mean rainfall estimate of **50.59 mm**
+with coverage across the entire watershed.
+
+[![Mainland Ecuador’s watersheds, hydrological stations and the area of H0371 in each canton. Figure labels in Spanish.](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-hidrografia.png)](https://github.com/f-slg/geoecu/blob/main/README.en.md#watersheds-and-rainfall)
+
+[Calculate rainfall and coverage](https://f-slg.github.io/geoecu/reference/geoecu_resumir_precipitacion.html) · [Map gallery](https://github.com/f-slg/geoecu/blob/main/EXAMPLES.md#thematic-maps-and-analysis)
+
+<details>
+<summary><strong>Flood susceptibility · Health services and roads</strong></summary>
+
+On 12 December 2026, areas classified by MAG as highly susceptible to flooding
+intersected **32 fixed health facilities**, **8 mobile unit locations** and
+**454.78 km of national roads**. This analysis describes potential exposure.
+Determining which places flooded during a specific event requires observations
+from that event.
+
+![Fixed health facilities and kilometres of national roads in highly susceptible areas by province. Guayas has 15 facilities and 201.16 km of roads. Figure labels in Spanish.](https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/README-exposicion.png)
+
+[Sources, coverage and limitations](https://github.com/f-slg/geoecu/blob/main/README.en.md#national-flood-exposure-workflow)
+
+</details>
+
+<a id="research-and-background"></a>
+
+## Research and teaching
+
+**Selected publications**
+
+- [Metodología en la optimización de bases de datos de los sistemas de información en salud de Ecuador para el monitoreo en tiempo real de eventos críticos para la vigilancia epidemiológica](https://doi.org/10.16921/pfr.v8i3.292). Villagrán Pancho LE, **Salas Guerrero RF** et al. *Práctica Familiar Rural*, 2023. In Spanish.
+- [Effectiveness of COVID-19 vaccines in Ecuador: A test-negative design](https://doi.org/10.1016/j.jvacx.2023.100404). Pérez-Tasigchana F et al., including **Salas R**. *Vaccine: X*, 2023. [PubMed](https://pubmed.ncbi.nlm.nih.gov/38033879/)
+
+I teach **graduate courses** in medical informatics, data analytics and health
+information systems at Universidad UTE and Universidad Continental. I also
+teach in the IAEN School of Public Health’s telemedicine course and serve on
+the [Cienf 2026 scientific committee](https://unl.edu.ec/cienf2026/comite-cientifico)
+at Universidad Nacional de Loja.
+
+### Learning and prototypes
+
+- [**Aprende FHIR**](https://f-slg.github.io/aprende-fhir/) · A Spanish-language workshop with an Ecuadorian case study, R4 resource guides and exercises in Postman, R and curl. [Code](https://github.com/f-slg/aprende-fhir)
+- [**Agenda FHIR**](https://github.com/f-slg/agenda-fhir-r) · An educational R and Shiny prototype using synthetic data. I built it with Catherine Solarte Godoy and Néstor Fabián López at HL7 Colombia’s FHIR Camp.
+- [**sql-on-fhir.js**](https://github.com/f-slg/sql-on-fhir.js) · My fork of the reference implementation, used to contribute the fhirviews conformance report.
+
+I am writing *Ciencia de datos con R para la salud pública*, an open book in Spanish built with Quarto and illustrated with cases from Ecuador and Latin America.
+
+<a id="institutional-and-collaborative-work"></a>
+
+## Background
+
+<details>
+<summary><strong>Professional experience and institutional projects</strong></summary>
+
+I have served as President of [HL7 Ecuador](https://www.hl7ecuador.org/) since 2025,
+after serving as co-chair. My work focuses on standards adoption and data governance.
+[Chapter activities](https://www.linkedin.com/company/hl7-ecuador/)
+
+At Ecuador’s Ministry of Public Health, I work as an epidemiologist and data
+analyst in national surveillance. I previously served as district health director
+and primary care physician in Loja.
+
+My collaborative projects include draft FHIR R4 implementation guides for Ecuador
+written in FSH, IHE profiles and a master patient index. I also work on an alerting
+platform using HAPI FHIR and Kafka tested with synthetic data, surveillance of
+healthcare-associated infections and outbreaks, and a situation room with endemic
+channels, ARIMA forecasts and anomaly detection. I collaborate on research into
+artificial intelligence and large health datasets.
+
+</details>
+
+<details>
+<summary><strong>Standards and tools</strong></summary>
+
+- Clinical interoperability with HL7 FHIR, SQL on FHIR, SNOMED CT, LOINC, ICD-11, DICOM, IHE, openEHR and GS1 Healthcare.
+- Data engineering with Python, SQL, TypeScript, PostgreSQL, DuckDB, Kafka, CloudEvents and Docker.
+- Analysis and publishing with R, `sf`, Shiny and Quarto.
+
+</details>
 
 <details>
 <summary><strong>Education</strong></summary>
@@ -193,8 +243,9 @@ Up-to-date academic history, positions and certifications on [LinkedIn](https://
 
 ## Collaboration
 
-I am interested in collaborations combining **FHIR, SQL on FHIR, R, reproducible public data and territorial health intelligence**, especially in Latin America.
-
-Academic or institutional proposals: [LinkedIn](https://www.linkedin.com/in/fslg/). Bugs or code contributions: the *Issues* and *Pull Requests* of each repository, in English or Spanish.
-
-<p align="center"><sub>Open projects · Identified sources · Synthetic data in demos · Reproducible documentation</sub></p>
+I welcome collaborations with teams across Latin America on clinical interoperability,
+epidemiological surveillance and health geography. Contact me on
+[LinkedIn](https://www.linkedin.com/in/fslg/) for academic or institutional projects.
+To report a bug or contribute code, open an issue or pull request in the
+[relevant repository](https://github.com/f-slg?tab=repositories).
+English and Spanish are both welcome.
