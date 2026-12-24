@@ -20,11 +20,11 @@ datos de población y mapas.
 
 <table>
   <tr>
-    <td align="center"><a href="https://github.com/f-slg/fhirviews"><img src="https://raw.githubusercontent.com/f-slg/fhirviews/a1657f80b23bf7784671fbde348db68310c5aeb0/man/figures/logo.png" height="66" alt="" /><br><strong>fhirviews</strong></a></td>
-    <td>Convierte recursos HL7 FHIR R4 en tablas con SQL on FHIR. También construye siete tipos de recursos R4 desde R o SQL con mapeos explícitos.<br><a href="https://f-slg.github.io/fhirviews/">Documentación</a> · <a href="https://github.com/f-slg/fhirviews#de-sql-a-fhir">De SQL a FHIR</a> · <a href="https://doi.org/10.5281/zenodo.24238725">DOI</a><br>
-      <a href="https://github.com/f-slg/fhirviews/pull/36"><img src="https://img.shields.io/badge/CRAN-0.5.1%20reenviada-976A18" alt="CRAN · 0.5.1 reenviada" height="20" /></a>
+    <td align="center"><a href="https://github.com/f-slg/fhirviews/blob/main/README.es.md"><img src="https://raw.githubusercontent.com/f-slg/fhirviews/a1657f80b23bf7784671fbde348db68310c5aeb0/man/figures/logo.png" height="66" alt="" /><br><strong>fhirviews</strong></a></td>
+    <td>Convierte recursos HL7 FHIR R4 en tablas con SQL on FHIR. También construye siete tipos de recursos R4 desde R o SQL con mapeos explícitos.<br><a href="https://f-slg.github.io/fhirviews/">Documentación</a> · <a href="https://github.com/f-slg/fhirviews/blob/main/README.es.md#de-sql-a-fhir">De SQL a FHIR</a> · <a href="https://doi.org/10.5281/zenodo.24238725">DOI</a><br>
+      <a href="https://cran.r-project.org/package=fhirviews"><img src="https://www.r-pkg.org/badges/version/fhirviews" alt="CRAN · fhirviews" height="20" /></a>
       <a href="https://github.com/f-slg/fhirviews/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/f-slg/fhirviews/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="fhirviews · R-CMD-check" height="20" /></a>
-      <a href="https://github.com/f-slg/fhirviews#conformidad-y-pruebas"><img src="https://img.shields.io/badge/SQL%20on%20FHIR-144%2F144-2a78d6.svg" alt="SQL on FHIR · 144/144" height="20" /></a></td>
+      <a href="https://github.com/f-slg/fhirviews/blob/main/README.es.md#conformidad-y-pruebas"><img src="https://img.shields.io/badge/SQL%20on%20FHIR-144%2F144-2a78d6.svg" alt="SQL on FHIR · 144/144" height="20" /></a></td>
   </tr>
   <tr>
     <td align="center"><a href="https://github.com/f-slg/pobecu"><img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/logo.png" height="66" alt="" /><br><strong>pobecu</strong></a></td>
@@ -106,10 +106,10 @@ recuentos. La primera ejecución descarga los límites de alta resolución.
 <summary><strong>Versiones, pruebas y fuentes de población</strong></summary>
 
 - **fhirviews.** En la rama principal, V8 y el motor experimental DuckDB pasan
-  [144 de 144 pruebas cada uno](https://github.com/f-slg/fhirviews#conformidad-y-pruebas)
+  [144 de 144 pruebas cada uno](https://github.com/f-slg/fhirviews/blob/main/README.es.md#conformidad-y-pruebas)
   del banco incluido de SQL on FHIR (133 de la categoría *shareable* y 11 experimentales).
-  El resultado se limita a esas pruebas. El [reenvío de 0.5.1 a CRAN](https://github.com/f-slg/fhirviews/pull/36)
-  se documenta por separado del desarrollo en GitHub.
+  El resultado se limita a esas pruebas. La [versión de CRAN](https://cran.r-project.org/package=fhirviews)
+  puede ser anterior a la de GitHub.
 - **pobecu.** La serie nacional del INEC cubre 1950–2050, la provincial
   1990–2035 y la cantonal 2010–2035. La serie parroquial de 2010–2035 es una
   estimación de pobecu que, en el escenario base, suma el total cantonal.
