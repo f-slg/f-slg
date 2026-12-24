@@ -28,21 +28,17 @@ population data and maps.
   </tr>
   <tr>
     <td align="center"><a href="https://github.com/f-slg/pobecu/blob/main/README.en.md"><img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/logo.png" height="66" alt="" /><br><strong>pobecu</strong></a></td>
-    <td>Choose the population at risk by year, age, sex and place of residence. Calculate rates, apply age adjustment with the GitHub example and compare demographic scenarios.<br><a href="https://f-slg.github.io/pobecu/">Documentation</a> · <a href="https://doi.org/10.32614/CRAN.package.pobecu">DOI</a><br>
+    <td>Choose the population at risk by year, age, sex and place of residence. Calculate rates, adjust them by age and compare demographic scenarios.<br><a href="https://f-slg.github.io/pobecu/">Documentation</a> · <a href="https://doi.org/10.32614/CRAN.package.pobecu">DOI</a><br>
       <a href="https://cran.r-project.org/package=pobecu"><img src="https://www.r-pkg.org/badges/version/pobecu" alt="CRAN · pobecu" height="20" /></a>
-      <a href="https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="pobecu · R-CMD-check" height="20" /></a>
-      <a href="https://github.com/f-slg/pobecu/releases/tag/v0.5.0-rc1"><img src="https://img.shields.io/badge/GitHub-0.5.0--rc1-165D78.svg" alt="pobecu · GitHub 0.5.0-rc1" height="20" /></a></td>
+      <a href="https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="pobecu · R-CMD-check" height="20" /></a></td>
   </tr>
   <tr>
     <td align="center"><a href="https://github.com/f-slg/geoecu/blob/main/README.en.md"><img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/logo.png" height="66" alt="" /><br><strong>geoecu</strong></a></td>
-    <td>Map Ecuador’s provinces, cantons and parishes in R. Explore watersheds, rainfall and flood susceptibility in the GitHub version.<br><a href="https://f-slg.github.io/geoecu/articles/galeria.html">Map gallery</a> · <a href="https://doi.org/10.32614/CRAN.package.geoecu">DOI</a><br>
+    <td>Map Ecuador’s provinces, cantons and parishes in R. Explore watersheds, rainfall and flood susceptibility.<br><a href="https://f-slg.github.io/geoecu/articles/galeria.html">Map gallery</a> · <a href="https://doi.org/10.32614/CRAN.package.geoecu">DOI</a><br>
       <a href="https://cran.r-project.org/package=geoecu"><img src="https://www.r-pkg.org/badges/version/geoecu" alt="CRAN · geoecu" height="20" /></a>
-      <a href="https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="geoecu · R-CMD-check" height="20" /></a>
-      <a href="https://github.com/f-slg/geoecu/releases/tag/v0.5.0-rc1"><img src="https://img.shields.io/badge/GitHub-0.5.0--rc1-165D78.svg" alt="geoecu · GitHub 0.5.0-rc1" height="20" /></a></td>
+      <a href="https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="geoecu · R-CMD-check" height="20" /></a></td>
   </tr>
 </table>
-
-The **0.5.0-rc1** badges link to test builds of pobecu and geoecu. R reports `0.4.99.1` for both. Their CRAN badges link to the stable releases.
 
 <a id="how-they-fit-together"></a>
 
@@ -117,7 +113,7 @@ run downloads high-resolution boundaries.
   populations for 2010–2035. Under the baseline scenario they sum to each
   canton’s total. The [audit of version 0.2.0](https://github.com/f-slg/pobecu/tree/main/validacion)
   on 28 October 2026 found that 2,696,094 single-year age cells and 560,574
-  five-year age group cells matched the INEC tables. The GitHub version lets
+  five-year age group cells matched the INEC tables. The package also lets
   you [trace denominators](https://github.com/f-slg/pobecu/blob/main/GUIDE.en.md#exporting-figures-with-their-provenance)
   and includes a [worked example of age adjustment](https://github.com/f-slg/pobecu/blob/main/inst/scripts/06_tasa_ajustada_edad.R).
 - **geoecu.** CONALI’s maps cover 24 provinces, 223 cantons and 1,048 parish

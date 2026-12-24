@@ -28,21 +28,17 @@ datos de población y mapas.
   </tr>
   <tr>
     <td align="center"><a href="https://github.com/f-slg/pobecu"><img src="https://raw.githubusercontent.com/f-slg/pobecu/5e387596f7c7285e1a301e021469b5bca3bece9e/man/figures/logo.png" height="66" alt="" /><br><strong>pobecu</strong></a></td>
-    <td>Elige la población de referencia por año, edad, sexo y lugar de residencia. Calcula tasas, ajusta por edad con el ejemplo de GitHub y compara escenarios demográficos.<br><a href="https://f-slg.github.io/pobecu/">Documentación</a> · <a href="https://doi.org/10.32614/CRAN.package.pobecu">DOI</a><br>
+    <td>Elige la población de referencia por año, edad, sexo y lugar de residencia. Calcula tasas, ajusta por edad y compara escenarios demográficos.<br><a href="https://f-slg.github.io/pobecu/">Documentación</a> · <a href="https://doi.org/10.32614/CRAN.package.pobecu">DOI</a><br>
       <a href="https://cran.r-project.org/package=pobecu"><img src="https://www.r-pkg.org/badges/version/pobecu" alt="CRAN · pobecu" height="20" /></a>
-      <a href="https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="pobecu · R-CMD-check" height="20" /></a>
-      <a href="https://github.com/f-slg/pobecu/releases/tag/v0.5.0-rc1"><img src="https://img.shields.io/badge/GitHub-0.5.0--rc1-165D78.svg" alt="pobecu · GitHub 0.5.0-rc1" height="20" /></a></td>
+      <a href="https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/f-slg/pobecu/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="pobecu · R-CMD-check" height="20" /></a></td>
   </tr>
   <tr>
     <td align="center"><a href="https://github.com/f-slg/geoecu"><img src="https://raw.githubusercontent.com/f-slg/geoecu/d12b1103470ae589b0e88875ffd2c43d50f99473/man/figures/logo.png" height="66" alt="" /><br><strong>geoecu</strong></a></td>
-    <td>Crea mapas de provincias, cantones y parroquias del Ecuador. La versión de GitHub añade cuencas, lluvia y susceptibilidad a inundaciones.<br><a href="https://f-slg.github.io/geoecu/articles/galeria.html">Galería</a> · <a href="https://doi.org/10.32614/CRAN.package.geoecu">DOI</a><br>
+    <td>Crea mapas de provincias, cantones y parroquias del Ecuador. Incluye cuencas, lluvia y susceptibilidad a inundaciones.<br><a href="https://f-slg.github.io/geoecu/articles/galeria.html">Galería</a> · <a href="https://doi.org/10.32614/CRAN.package.geoecu">DOI</a><br>
       <a href="https://cran.r-project.org/package=geoecu"><img src="https://www.r-pkg.org/badges/version/geoecu" alt="CRAN · geoecu" height="20" /></a>
-      <a href="https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="geoecu · R-CMD-check" height="20" /></a>
-      <a href="https://github.com/f-slg/geoecu/releases/tag/v0.5.0-rc1"><img src="https://img.shields.io/badge/GitHub-0.5.0--rc1-165D78.svg" alt="geoecu · GitHub 0.5.0-rc1" height="20" /></a></td>
+      <a href="https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="geoecu · R-CMD-check" height="20" /></a></td>
   </tr>
 </table>
-
-Las insignias **0.5.0-rc1** enlazan a las versiones de prueba de pobecu y geoecu. En R, ambas se identifican como `0.4.99.1`. Sus insignias de CRAN llevan a las versiones estables.
 
 <a id="cómo-se-relacionan"></a>
 
@@ -116,7 +112,7 @@ recuentos. La primera ejecución descarga los límites de alta resolución.
   La [auditoría de la versión 0.2.0](https://github.com/f-slg/pobecu/tree/main/validacion)
   del 28 de octubre de 2026 encontró coincidencia con los tabulados del INEC
   en 2.696.094 celdas de edad simple y 560.574 de grupos quinquenales.
-  En GitHub puedes [rastrear los denominadores](https://github.com/f-slg/pobecu#procedencia-de-cada-cifra)
+  También puedes [rastrear los denominadores](https://github.com/f-slg/pobecu#procedencia-de-cada-cifra)
   y [ajustar tasas por edad](https://github.com/f-slg/pobecu/blob/main/inst/scripts/06_tasa_ajustada_edad.R).
 - **geoecu.** La cartografía del CONALI comprende 24 provincias, 223 cantones y
   1.048 unidades parroquiales, además de las zonas en estudio. La
