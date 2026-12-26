@@ -55,6 +55,8 @@ Candidate branches are under development; jurisdiction-specific profiles,
 independent clinical validation and production security remain additional
 requirements. All cited tests use synthetic data.
 
+*HL7® and FHIR® are registered trademarks of Health Level Seven International. This independent ecosystem is not endorsed or certified by HL7.*
+
 ## R packages
 
 CRAN-published packages for interoperability and public health analytics.

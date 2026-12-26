@@ -55,6 +55,8 @@ Las ramas candidatas están en desarrollo; la validación de perfiles de cada pa
 la revisión clínica independiente y la seguridad de producción son requisitos
 adicionales. Todas las pruebas citadas emplean datos ficticios.
 
+*HL7® y FHIR® son marcas registradas de Health Level Seven International. Este ecosistema es independiente; su uso no implica aval ni certificación de HL7.*
+
 ## Paquetes de R
 
 Paquetes publicados en CRAN para interoperabilidad y análisis de salud pública.
