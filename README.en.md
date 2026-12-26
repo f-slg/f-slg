@@ -14,9 +14,50 @@ serve as President of **HL7 Ecuador** and teach graduate courses. I develop
 open-source R tools to answer public health questions using clinical records,
 population data and maps.
 
-[Packages](#r-packages) · [Esmeraldas example](#from-fhir-to-a-map-of-esmeraldas) · [Gallery](#gallery) · [Research and teaching](#research-and-teaching) · [Background](#background) · [Collaboration](#collaboration)
+[FHIR Stack for R](#fhir-stack-for-r) · [Packages](#r-packages) · [Esmeraldas example](#from-fhir-to-a-map-of-esmeraldas) · [Gallery](#gallery) · [Research and teaching](#research-and-teaching) · [Background](#background) · [Collaboration](#collaboration)
+
+## FHIR Stack for R
+
+An open, modular ecosystem for transforming, exchanging and analysing healthcare
+data. The five packages connect clinical interoperability with reproducible data
+science, using R as the primary interface and native components where they
+provide measurable value.
+
+```mermaid
+flowchart TD
+  S["Clinical systems, HL7 and databases"] --> E["fhiretl · extraction and reconciliation"]
+  E --> B["fhirbuild · construction and transformation"]
+  C["fhircore · models and identity"] --> B
+  C --> E
+  B --> V["fhirviews · client and SQL on FHIR"]
+  V <--> F["FHIR R4 server · HAPI / Helios"]
+  V --> P["R analytics · pobecu / geoecu"]
+  T["fhirstack · integration and reproducibility"] -.-> E
+  T -.-> V
+```
+
+| Package | Responsibility | Status and evidence |
+|---|---|---|
+| [**fhircore**](https://github.com/f-slg/fhircore) | Versioned HL7 FHIR model catalogue, metadata, scoped identities and structural differences. | [Candidate](https://github.com/f-slg/fhircore/pull/1) · [Official model inventories](https://github.com/f-slg/fhircore/actions/runs/51973375123) |
+| [**fhirbuild**](https://github.com/f-slg/fhirbuild) | Version-specific structural assembly and scoped HL7 v2, v3 and CDA transformations. | [0.2 candidate](https://github.com/f-slg/fhirbuild/pull/2) · [CI](https://github.com/f-slg/fhirbuild/actions/runs/51978471315) |
+| [**fhiretl**](https://github.com/f-slg/fhiretl) | Data source extraction, limits, precision, reconciliation and FHIR integration. | [0.1 candidate](https://github.com/f-slg/fhiretl/pull/11) · [Connector registry](https://github.com/f-slg/fhiretl/pull/12) |
+| [**fhirviews**](https://github.com/f-slg/fhirviews) | FHIR R4 client and SQL on FHIR analytics engine in R. | [CRAN](https://cran.r-project.org/package=fhirviews) · [SQL on FHIR test report](https://github.com/f-slg/fhirviews/blob/gh-pages/sof-test-results.json) |
+| [**fhirstack**](https://github.com/f-slg/fhirstack) | Ecosystem integration, end-to-end checks, reproducible execution and diagnostics. | [Candidate and scale checks](https://github.com/f-slg/fhirstack/pull/1) · [Helios](https://github.com/f-slg/fhirstack/pull/2) |
+
+**Reproducible laboratory results**
+
+- [776 resource models](https://github.com/f-slg/fhircore/actions/runs/51970815092) and 39,189 element metadata rows inspected from DSTU2 through the R6 snapshot; this is not 776 resource constructors.
+- [100,000 synthetic patients](https://github.com/f-slg/fhirstack/actions/runs/51971094998) reconciled using a pinned baseline combination of packages, with duplicate and recovery checks.
+- [Helios HFS](https://github.com/f-slg/fhirstack/actions/runs/51980487200) and [HAPI FHIR](https://github.com/f-slg/fhiretl/actions/runs/51974335800): isolated R4 server interoperability and synthetic data reconciliation.
+
+The goal is to complement, not replace, FHIR servers such as Helios and HAPI.
+Candidate branches are under development; jurisdiction-specific profiles,
+independent clinical validation and production security remain additional
+requirements. All cited tests use synthetic data.
 
 ## R packages
+
+CRAN-published packages for interoperability and public health analytics.
 
 <table>
   <tr>
