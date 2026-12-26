@@ -18,10 +18,7 @@ datos de población y mapas.
 
 ## FHIR Stack for R
 
-Un ecosistema abierto y modular para transformar, intercambiar y analizar datos
-de salud. Los cinco paquetes conectan la interoperabilidad clínica con la ciencia
-de datos reproducible, utilizando R como interfaz principal y componentes nativos
-cuando aportan una ventaja demostrable.
+Ecosistema abierto y modular para transformar, intercambiar y analizar datos de salud. R es la interfaz principal; los componentes nativos se utilizan cuando aportan valor medible. Cinco paquetes integran el flujo de interoperabilidad clínica, y un sexto proyecto experimental conecta ese flujo con la generación de evidencia científica en OMOP.
 
 ```mermaid
 flowchart TD
@@ -32,30 +29,33 @@ flowchart TD
   B --> V["fhirviews · cliente y SQL on FHIR"]
   V <--> F["Servidor FHIR R4 · HAPI / Helios"]
   V --> P["Análisis en R · pobecu / geoecu"]
+  V --> O["fhiromopflow · transformación experimental"]
+  O --> R["OMOP CDM · investigación observacional"]
   T["fhirstack · integración y reproducibilidad"] -.-> E
   T -.-> V
 ```
 
 | Paquete | Responsabilidad | Estado y evidencia |
 |---|---|---|
-| [**fhircore**](https://github.com/f-slg/fhircore) | Catálogo versionado de modelos HL7 FHIR, metadatos, identidad multisistema y diferencias estructurales. | [Candidato](https://github.com/f-slg/fhircore/pull/1) · [Inventarios oficiales](https://github.com/f-slg/fhircore/actions/runs/51973375123) |
-| [**fhirbuild**](https://github.com/f-slg/fhirbuild) | Construcción estructural por versión y transformaciones acotadas de HL7 v2, v3 y CDA. | [Candidato 0.2](https://github.com/f-slg/fhirbuild/pull/2) · [CI](https://github.com/f-slg/fhirbuild/actions/runs/51978471315) |
-| [**fhiretl**](https://github.com/f-slg/fhiretl) | Extracción desde motores de datos, límites, precisión, reconciliación e integración FHIR. | [Candidato 0.1](https://github.com/f-slg/fhiretl/pull/11) · [Registro de conectores](https://github.com/f-slg/fhiretl/pull/12) |
-| [**fhirviews**](https://github.com/f-slg/fhirviews) | Cliente FHIR R4 y motor analítico SQL on FHIR desde R. | [CRAN](https://cran.r-project.org/package=fhirviews) · [Pruebas SQL on FHIR](https://github.com/f-slg/fhirviews/blob/gh-pages/sof-test-results.json) |
-| [**fhirstack**](https://github.com/f-slg/fhirstack) | Integración, pruebas de extremo a extremo, ejecución reproducible y diagnóstico del ecosistema. | [Candidato y pruebas de escala](https://github.com/f-slg/fhirstack/pull/1) · [Helios](https://github.com/f-slg/fhirstack/pull/2) |
+| [**fhircore**](https://github.com/f-slg/fhircore) | Catálogo versionado de modelos HL7 FHIR, metadatos, identidad multisistema y diferencias estructurales. | [0.1.0 preparado](https://github.com/f-slg/fhircore/tree/af19c2e66c9910ada47d05b273dc464cea5b518f) · [Pruebas multiplataforma](https://github.com/f-slg/fhircore/actions/runs/51998902392) |
+| [**fhirbuild**](https://github.com/f-slg/fhirbuild) | Construcción estructural por versión y transformaciones acotadas de HL7 v2, v3 y CDA. | [0.2.0 preparado](https://github.com/f-slg/fhirbuild/tree/5daf912fe55df48e7f20b7c8cda103540d83495c) · [Desarrollo multiversión](https://github.com/f-slg/fhirbuild/actions/runs/51995331443) |
+| [**fhiretl**](https://github.com/f-slg/fhiretl) | Extracción, límites, precisión, reconciliación e integración desde fuentes heterogéneas. | [0.2.0 preparado](https://github.com/f-slg/fhiretl/tree/c64693403fb1b0ef24b8477452f0848738b9a37e) · [Motores verificados en desarrollo](https://github.com/f-slg/fhiretl/actions/runs/52003372264) |
+| [**fhirviews**](https://github.com/f-slg/fhirviews) | Cliente FHIR R4 y motor analítico SQL on FHIR desde R. | [CRAN 0.5.1](https://cran.r-project.org/package=fhirviews) · [0.6.0 preparado](https://github.com/f-slg/fhirviews/tree/364106e780db7719f5d8e84be09b21ceddd60be9) |
+| [**fhirstack**](https://github.com/f-slg/fhirstack) | Integración reproducible, comprobaciones de versiones y pruebas de extremo a extremo. | [0.1.0 preparado](https://github.com/f-slg/fhirstack/tree/ff680e2f21cb4a786686018bcb8afc6644953da2) · [Integración](https://github.com/f-slg/fhirstack/actions/runs/51998929043) |
+| [**fhiromopflow**](https://github.com/f-slg/fhiromopflow) | Vista previa trazable FHIR R4 → OMOP CDM 5.4 (PERSON, VISIT_OCCURRENCE y MEASUREMENT en el MVP sintético). | [Desarrollo independiente](https://github.com/f-slg/fhiromopflow/actions/runs/52007515476) · [Integración sintética](https://github.com/f-slg/fhiromopflow/actions/runs/52008085763) |
 
-**Resultados de laboratorio reproducibles**
+**Preparación de los cinco paquetes originales.** [Manifiesto reproducible y SHA-256](https://github.com/f-slg/fhircore/blob/qa/final-five-source-freeze-no-submission/docs/FINAL-FIVE-SOURCE-FREEZE.md) · [CI de instalación conjunta](https://github.com/f-slg/fhircore/actions/runs/52006642444). Son archivos fuente preparados, no envíos ni aceptaciones de CRAN. Las ampliaciones de desarrollo y fhiromopflow no forman parte de esa versión congelada.
 
-- [776 modelos de recursos](https://github.com/f-slg/fhircore/actions/runs/51970815092) y 39.189 filas de metadatos inspeccionadas de DSTU2 a R6 snapshot; no equivalen a 776 constructores.
-- [100.000 pacientes sintéticos](https://github.com/f-slg/fhirstack/actions/runs/51971094998) reconciliados en una combinación base fijada de los paquetes, con pruebas de duplicados y recuperación.
-- [Helios HFS](https://github.com/f-slg/fhirstack/actions/runs/51980487200) y [HAPI FHIR](https://github.com/f-slg/fhiretl/actions/runs/51974335800): intercambio R4 en servidores aislados y resultados sintéticos reconciliados.
+**Resultados reproducibles de laboratorio (candidatas de desarrollo)**
 
-El objetivo es complementar, no sustituir, servidores FHIR como Helios y HAPI.
-Las ramas candidatas están en desarrollo; la validación de perfiles de cada país,
-la revisión clínica independiente y la seguridad de producción son requisitos
-adicionales. Todas las pruebas citadas emplean datos ficticios.
+- [776 pares recurso-versión](https://github.com/f-slg/fhirbuild/actions/runs/51993381163): sondas estructurales acotadas y rechazos de campos desconocidos, de DSTU2 a R6 snapshot (experimental).
+- [100.000 pacientes sintéticos](https://github.com/f-slg/fhirstack/actions/runs/52002622687) construidos y reconciliados con verificaciones de repetición y recuperación; una medición de laboratorio, no una garantía de rendimiento.
+- [Helios HFS](https://github.com/f-slg/fhirstack/actions/runs/51980487200) y [HAPI FHIR](https://github.com/f-slg/fhiretl/actions/runs/51974335800): intercambio R4 aislado, complementando servidores FHIR.
+- [Inventario independiente de HL7 Validator](https://github.com/f-slg/fhircore/actions/runs/52002118686): 146 informes de validación (59 sin errores/fallos fatales, 87 con incidencias), y [grafo sintético cerrado de vigilancia](https://github.com/f-slg/fhircore/actions/runs/52003213281) sin errores, con advertencias conservadas.
 
-*HL7® y FHIR® son marcas registradas de Health Level Seven International. Este ecosistema es independiente; su uso no implica aval ni certificación de HL7.*
+El propósito es complementar, no sustituir, servidores FHIR, OMOP y herramientas OHDSI. El alcance de cada prueba es explícito; la validación clínica, los perfiles nacionales, los vocabularios autorizados y la seguridad de producción requieren trabajo adicional. Todos los ejemplos citados usan datos ficticios.
+
+*HL7® y FHIR® son marcas registradas de Health Level Seven International. Este ecosistema es independiente; no implica aval de HL7 u OHDSI, ni certificación clínica. Los permisos de marca aplicables deben verificarse antes de publicar formalmente.*
 
 ## Paquetes de R
 
