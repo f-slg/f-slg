@@ -18,7 +18,7 @@ population data and maps.
 
 ## FHIR Stack for R
 
-An open, modular ecosystem for transforming, exchanging and analysing healthcare data. R is the primary interface, with native components where they add measurable value. Five packages integrate clinical interoperability, and a sixth independent experimental project connects that workflow to observational research in OMOP.
+An open, modular ecosystem for transforming, exchanging and analysing healthcare data. R is the primary interface, with native components where they add measurable value. Five packages integrate clinical interoperability, and a sixth independent experimental R package connects that workflow to analytical common data models (CDMs), initially OMOP.
 
 ```mermaid
 flowchart TD
@@ -29,8 +29,8 @@ flowchart TD
   B --> V["fhirviews · client and SQL on FHIR"]
   V <--> F["FHIR R4 server · HAPI / Helios"]
   V --> P["R analytics · pobecu / geoecu"]
-  V --> O["fhiromopflow · experimental transformation"]
-  O --> R["OMOP CDM · observational research"]
+  V --> O["fhircdm · experimental transformation"]
+  O --> R["CDM · observational research"]
   T["fhirstack · integration and reproducibility"] -.-> E
   T -.-> V
 ```
@@ -42,9 +42,9 @@ flowchart TD
 | [**fhiretl**](https://github.com/f-slg/fhiretl) | Data source extraction, limits, precision, reconciliation and FHIR integration. | [0.2.0 prepared](https://github.com/f-slg/fhiretl/tree/c64693403fb1b0ef24b8477452f0848738b9a37e) · [Development engine checks](https://github.com/f-slg/fhiretl/actions/runs/52003372264) |
 | [**fhirviews**](https://github.com/f-slg/fhirviews) | FHIR R4 client and SQL on FHIR analytics engine in R. | [CRAN 0.5.1](https://cran.r-project.org/package=fhirviews) · [0.6.0 prepared](https://github.com/f-slg/fhirviews/tree/364106e780db7719f5d8e84be09b21ceddd60be9) |
 | [**fhirstack**](https://github.com/f-slg/fhirstack) | Reproducible integration, version checks and end-to-end diagnostics. | [0.1.0 prepared](https://github.com/f-slg/fhirstack/tree/ff680e2f21cb4a786686018bcb8afc6644953da2) · [Integration](https://github.com/f-slg/fhirstack/actions/runs/51998929043) |
-| [**fhiromopflow**](https://github.com/f-slg/fhiromopflow) | Traceable FHIR R4 → OMOP CDM 5.4 preview (PERSON, VISIT_OCCURRENCE and MEASUREMENT in the synthetic MVP). | [Independent development](https://github.com/f-slg/fhiromopflow/actions/runs/52007515476) · [Synthetic integration](https://github.com/f-slg/fhiromopflow/actions/runs/52008085763) |
+| [**fhircdm**](https://github.com/f-slg/fhircdm) | Traceable FHIR R4 → OMOP CDM 5.4 preview, first adapter. Three MVP tables; six in the experimental branch; PCORnet planned. | [Verified R rename](https://github.com/f-slg/fhircdm/actions/runs/52030059329) · [Six development tables](https://github.com/f-slg/fhircdm/actions/runs/52030065349) |
 
-**Original five-package preparation.** [Reproducible manifest and SHA-256](https://github.com/f-slg/fhircore/blob/qa/final-five-source-freeze-no-submission/docs/FINAL-FIVE-SOURCE-FREEZE.md) · [Joint source installation CI](https://github.com/f-slg/fhircore/actions/runs/52006642444). These are prepared source packages, not CRAN submissions or acceptances. Development extensions and fhiromopflow are not part of the frozen set.
+**Original five-package preparation.** [Reproducible manifest and SHA-256](https://github.com/f-slg/fhircore/blob/qa/final-five-source-freeze-no-submission/docs/FINAL-FIVE-SOURCE-FREEZE.md) · [Joint source installation CI](https://github.com/f-slg/fhircore/actions/runs/52006642444). These are prepared source packages, not CRAN submissions or acceptances. Development extensions and fhircdm are not part of the frozen set.
 
 **Reproducible laboratory results (development candidates)**
 
