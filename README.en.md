@@ -48,6 +48,10 @@ flowchart TD
 
 **Reproducible laboratory results (development candidates)**
 
+- [Exact six R package integration](https://github.com/f-slg/fhirstack/actions/runs/52031657764): two experimental configurations with fhircdm, six OMOP tables and a separate PCORnet DEMOGRAPHIC preview.
+- [143 R4 resource types](https://github.com/f-slg/fhirstack/actions/runs/52026692069): 147 constructed/strictly read examples, 143 SQLite tables with per-table idempotent replay; three special resource types have separate paths. Not complete clinical conformance.
+- [Capability matrix](https://github.com/f-slg/fhiretl/blob/fb9ff5f9a5a443c5453adfcbae43204e5df4e142/docs/SIX-PACKAGE-CAPABILITY-MATRIX.md) · [Release boundaries and prerequisites](https://github.com/f-slg/fhircore/blob/fb87a87985e048767643597217fda04be0301ee0/docs/SIX-RELEASE-BOUNDARY-REVIEW.md).
+
 - [776 resource-version pairs](https://github.com/f-slg/fhirbuild/actions/runs/51993381163): bounded structural probes and unknown-field rejections, from DSTU2 through the experimental R6 snapshot.
 - [100,000 synthetic patients](https://github.com/f-slg/fhirstack/actions/runs/52002622687) built and reconciled with replay and recovery checks. This is a laboratory measurement, not a performance guarantee.
 - [Helios HFS](https://github.com/f-slg/fhirstack/actions/runs/51980487200) and [HAPI FHIR](https://github.com/f-slg/fhiretl/actions/runs/51974335800): isolated R4 interoperability, complementing FHIR servers.
