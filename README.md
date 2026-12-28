@@ -37,7 +37,7 @@ flowchart TD
 
 | Paquete | Responsabilidad | Estado y evidencia |
 |---|---|---|
-| [**fhircore**](https://github.com/f-slg/fhircore) | Catálogo versionado de modelos HL7 FHIR, metadatos, identidad multisistema y diferencias estructurales. | [0.1.0 preparado](https://github.com/f-slg/fhircore/tree/af19c2e66c9910ada47d05b273dc464cea5b518f) · [Pruebas multiplataforma](https://github.com/f-slg/fhircore/actions/runs/51998902392) |
+| [**fhircore**](https://github.com/f-slg/fhircore) | Catálogo versionado de modelos HL7® FHIR®, metadatos, identidad multisistema y diferencias estructurales. | [0.1.0 preparado](https://github.com/f-slg/fhircore/tree/af19c2e66c9910ada47d05b273dc464cea5b518f) · [Pruebas multiplataforma](https://github.com/f-slg/fhircore/actions/runs/51998902392) |
 | [**fhirbuild**](https://github.com/f-slg/fhirbuild) | Construcción estructural por versión y transformaciones acotadas de HL7 v2, v3 y CDA. | [0.2.0 preparado](https://github.com/f-slg/fhirbuild/tree/5daf912fe55df48e7f20b7c8cda103540d83495c) · [Desarrollo multiversión](https://github.com/f-slg/fhirbuild/actions/runs/51995331443) |
 | [**fhiretl**](https://github.com/f-slg/fhiretl) | Extracción, límites, precisión, reconciliación e integración desde fuentes heterogéneas. | [0.2.0 preparado](https://github.com/f-slg/fhiretl/tree/c64693403fb1b0ef24b8477452f0848738b9a37e) · [Motores verificados en desarrollo](https://github.com/f-slg/fhiretl/actions/runs/52003372264) |
 | [**fhirviews**](https://github.com/f-slg/fhirviews) | Cliente FHIR R4 y motor analítico SQL on FHIR desde R. | [CRAN 0.5.1](https://cran.r-project.org/package=fhirviews) · [0.6.0 preparado](https://github.com/f-slg/fhirviews/tree/364106e780db7719f5d8e84be09b21ceddd60be9) |
@@ -59,7 +59,7 @@ flowchart TD
 
 El propósito es complementar, no sustituir, servidores FHIR, OMOP y herramientas OHDSI. El alcance de cada prueba es explícito; la validación clínica, los perfiles nacionales, los vocabularios autorizados y la seguridad de producción requieren trabajo adicional. Todos los ejemplos citados usan datos ficticios.
 
-*HL7® y FHIR® son marcas registradas de Health Level Seven International. Este ecosistema es independiente; no implica aval de HL7 u OHDSI, ni certificación clínica. Los permisos de marca aplicables deben verificarse antes de publicar formalmente.*
+*HL7® y FHIR® son marcas registradas de Health Level Seven International. Este ecosistema es independiente; no implica aval de HL7 u OHDSI, ni certificación clínica. La solicitud para usar «FHIR» en los nombres de estos proyectos se presentó a HL7 el 28 de diciembre de 2026 y está pendiente de aceptación escrita.*
 
 ## Paquetes de R
 
@@ -68,7 +68,7 @@ Paquetes publicados en CRAN para interoperabilidad y análisis de salud pública
 <table>
   <tr>
     <td align="center"><a href="https://github.com/f-slg/fhirviews/blob/main/README.es.md"><img src="https://raw.githubusercontent.com/f-slg/fhirviews/a1657f80b23bf7784671fbde348db68310c5aeb0/man/figures/logo.png" height="66" alt="" /><br><strong>fhirviews</strong></a></td>
-    <td>Convierte recursos HL7 FHIR R4 en tablas con SQL on FHIR. También construye siete tipos de recursos R4 desde R o SQL con mapeos explícitos.<br><a href="https://f-slg.github.io/fhirviews/">Documentación</a> · <a href="https://github.com/f-slg/fhirviews/blob/main/README.es.md#de-sql-a-fhir">De SQL a FHIR</a> · <a href="https://doi.org/10.5281/zenodo.24238725">DOI</a><br>
+    <td>Convierte recursos HL7® FHIR® R4 en tablas con SQL on FHIR. También construye siete tipos de recursos R4 desde R o SQL con mapeos explícitos.<br><a href="https://f-slg.github.io/fhirviews/">Documentación</a> · <a href="https://github.com/f-slg/fhirviews/blob/main/README.es.md#de-sql-a-fhir">De SQL a FHIR</a> · <a href="https://doi.org/10.5281/zenodo.24238725">DOI</a><br>
       <a href="https://cran.r-project.org/package=fhirviews"><img src="https://www.r-pkg.org/badges/version/fhirviews" alt="CRAN · fhirviews" height="20" /></a>
       <a href="https://github.com/f-slg/fhirviews/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/f-slg/fhirviews/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="fhirviews · R-CMD-check" height="20" /></a>
       <a href="https://github.com/f-slg/fhirviews/blob/main/README.es.md#conformidad-y-pruebas"><img src="https://img.shields.io/badge/SQL%20on%20FHIR-144%2F144-2a78d6.svg" alt="SQL on FHIR · 144/144" height="20" /></a></td>
