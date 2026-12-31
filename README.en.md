@@ -14,11 +14,11 @@ serve as President of **HL7 Ecuador** and teach graduate courses. I develop
 open-source R tools to answer public health questions using clinical records,
 population data and maps.
 
-[FHIR Stack for R](#fhir-stack-for-r) · [Packages](#r-packages) · [Esmeraldas example](#from-fhir-to-a-map-of-esmeraldas) · [Gallery](#gallery) · [Research and teaching](#research-and-teaching) · [Background](#background) · [Collaboration](#collaboration)
+[FHIR Stack for R](#fhir-stack-for-r) · [Packages](#r-packages) · [In preparation](#in-preparation) · [Esmeraldas example](#from-fhir-to-a-map-of-esmeraldas) · [Gallery](#gallery) · [Research and teaching](#research-and-teaching) · [Background](#background) · [Collaboration](#collaboration)
 
 ## FHIR Stack for R
 
-An open, modular ecosystem for transforming, exchanging and analysing healthcare data. R is the primary interface, with native components where they add measurable value. Five packages integrate clinical interoperability, and a sixth independent experimental R package connects that workflow to analytical common data models (CDMs), initially OMOP.
+An open, modular ecosystem for transforming, exchanging and analysing healthcare data. R is the primary interface, with native components where they add measurable value. Five packages integrate clinical interoperability, and a sixth independent experimental R package connects that workflow to analytical common data models (CDMs), initially OMOP. A seventh, [fhirsafe](https://github.com/f-slg/fhirsafe), pseudonymizes FHIR resources and is in development.
 
 ```mermaid
 flowchart TD
@@ -40,7 +40,7 @@ flowchart TD
 | [**fhircore**](https://github.com/f-slg/fhircore) | Versioned HL7® FHIR® model catalogue, metadata, scoped identities and structural differences. | [0.1.0 prepared](https://github.com/f-slg/fhircore/tree/af19c2e66c9910ada47d05b273dc464cea5b518f) · [Multiplatform checks](https://github.com/f-slg/fhircore/actions/runs/51998902392) |
 | [**fhirbuild**](https://github.com/f-slg/fhirbuild) | Version-specific structural assembly and scoped HL7 v2, v3 and CDA transformations. | [0.2.0 prepared](https://github.com/f-slg/fhirbuild/tree/5daf912fe55df48e7f20b7c8cda103540d83495c) · [Multirelease development](https://github.com/f-slg/fhirbuild/actions/runs/51995331443) |
 | [**fhiretl**](https://github.com/f-slg/fhiretl) | Data source extraction, limits, precision, reconciliation and FHIR integration. | [0.2.0 prepared](https://github.com/f-slg/fhiretl/tree/c64693403fb1b0ef24b8477452f0848738b9a37e) · [Development engine checks](https://github.com/f-slg/fhiretl/actions/runs/52003372264) |
-| [**fhirviews**](https://github.com/f-slg/fhirviews) | FHIR R4 client and SQL on FHIR analytics engine in R. | [CRAN 0.5.1](https://cran.r-project.org/package=fhirviews) · [0.6.0 prepared](https://github.com/f-slg/fhirviews/tree/364106e780db7719f5d8e84be09b21ceddd60be9) |
+| [**fhirviews**](https://github.com/f-slg/fhirviews) | FHIR R4 client and SQL on FHIR analytics engine in R. | [CRAN 0.5.1](https://cran.r-project.org/package=fhirviews) · [0.6.0 prepared](https://github.com/f-slg/fhirviews/tree/2ed8b8fe720199d864d3085d78b5d4df51794cae) |
 | [**fhirstack**](https://github.com/f-slg/fhirstack) | Reproducible integration, version checks and end-to-end diagnostics. | [0.1.0 prepared](https://github.com/f-slg/fhirstack/tree/ff680e2f21cb4a786686018bcb8afc6644953da2) · [Integration](https://github.com/f-slg/fhirstack/actions/runs/51998929043) |
 | [**fhircdm**](https://github.com/f-slg/fhircdm) | Traceable FHIR R4 → OMOP CDM 5.4 preview, first adapter. Three MVP tables; six in the experimental branch; PCORnet 7.0 DEMOGRAPHIC experimental. | [Verified R rename](https://github.com/f-slg/fhircdm/actions/runs/52030059329) · [Six development tables](https://github.com/f-slg/fhircdm/actions/runs/52030065349) · [Experimental PCORnet](https://github.com/f-slg/fhircdm/actions/runs/52030664230) |
 
@@ -84,6 +84,29 @@ CRAN-published packages for interoperability and public health analytics.
     <td>Map Ecuador’s provinces, cantons and parishes in R. Explore watersheds, rainfall and flood susceptibility.<br><a href="https://f-slg.github.io/geoecu/articles/galeria.html">Map gallery</a> · <a href="https://doi.org/10.32614/CRAN.package.geoecu">DOI</a><br>
       <a href="https://cran.r-project.org/package=geoecu"><img src="https://www.r-pkg.org/badges/version/geoecu" alt="CRAN · geoecu" height="20" /></a>
       <a href="https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml"><img src="https://github.com/f-slg/geoecu/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main" alt="geoecu · R-CMD-check" height="20" /></a></td>
+  </tr>
+</table>
+
+### In preparation
+
+These six packages complete the FHIR ecosystem in R. They are on GitHub to try with **synthetic data**. They are not on CRAN yet and may change.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><a href="https://github.com/f-slg/fhircore/blob/main/README.md"><img src="https://raw.githubusercontent.com/f-slg/fhircore/64e97009887b610c09e648b51e11f87afca84a09/man/figures/logo.png" height="110" alt="" /><br><strong>fhircore</strong></a><br>
+      <img src="https://img.shields.io/badge/in%20preparation-e69f00.svg" alt="in preparation" height="20" /><br>FHIR® models by version, identity and provenance of the data.</td>
+    <td align="center" valign="top" width="33%"><a href="https://github.com/f-slg/fhirbuild/blob/main/README.md"><img src="https://raw.githubusercontent.com/f-slg/fhirbuild/657911b33bbf1e2e15e722adbc7ed8d94d108251/man/figures/logo.png" height="110" alt="" /><br><strong>fhirbuild</strong></a><br>
+      <img src="https://img.shields.io/badge/in%20preparation-e69f00.svg" alt="in preparation" height="20" /><br>Builds FHIR® resources from tables and from HL7 v2, v3 and CDA messages.</td>
+    <td align="center" valign="top" width="33%"><a href="https://github.com/f-slg/fhiretl/blob/main/README.md"><img src="https://raw.githubusercontent.com/f-slg/fhiretl/89a2773862abe80ad64e48abf05d00cea74aed65/man/figures/logo.png" height="110" alt="" /><br><strong>fhiretl</strong></a><br>
+      <img src="https://img.shields.io/badge/in%20preparation-e69f00.svg" alt="in preparation" height="20" /><br>Loads the data into SQL tables, with change control and recovery.</td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><a href="https://github.com/f-slg/fhircdm/blob/main/README.md"><img src="https://raw.githubusercontent.com/f-slg/fhircdm/3fb330f2d0a07b33a2bc49912a82c7d98361ebb6/man/figures/logo.png" height="110" alt="" /><br><strong>fhircdm</strong></a><br>
+      <img src="https://img.shields.io/badge/in%20preparation-e69f00.svg" alt="in preparation" height="20" /><br>Converts FHIR® R4 to research models, OMOP first.</td>
+    <td align="center" valign="top" width="33%"><a href="https://github.com/f-slg/fhirsafe/blob/main/README.md"><img src="https://raw.githubusercontent.com/f-slg/fhirsafe/245aa3904647682b9a429c9e8e2099bef41230d7/man/figures/logo.png" height="110" alt="" /><br><strong>fhirsafe</strong></a><br>
+      <img src="https://img.shields.io/badge/in%20preparation-e69f00.svg" alt="in preparation" height="20" /><br>Pseudonymizes FHIR® R4 resources. <strong>Not ready for real data.</strong></td>
+    <td align="center" valign="top" width="33%"><a href="https://github.com/f-slg/fhirstack/blob/main/README.md"><img src="https://raw.githubusercontent.com/f-slg/fhirstack/e9e7b11525a827816b03cb6b8a18141d5067cb3f/man/figures/logo.png" height="110" alt="" /><br><strong>fhirstack</strong></a><br>
+      <img src="https://img.shields.io/badge/in%20preparation-e69f00.svg" alt="in preparation" height="20" /><br>Checks which packages of the ecosystem you have and if their versions fit.</td>
   </tr>
 </table>
 
